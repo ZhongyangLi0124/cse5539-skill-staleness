@@ -1,0 +1,62 @@
+{
+ "episode": "ecom_q8_L1_C1_s2",
+ "project": "ecom",
+ "query_id": 8,
+ "arm": "C1",
+ "model": "ByteDance-Seed/UI-TARS-1.5-7B",
+ "seed": 2,
+ "site": "results/final7b_ecom/sites/ecom_q8_L1",
+ "change": {
+  "name": "ecom_q8_L1",
+  "base_site": "run/ecom_site",
+  "mode": "relocate",
+  "severity": 1.0,
+  "targets": [
+   "a|wireless headphones(4.5)$79.99",
+   "a|stainless steel cookware set(4.6)$149.99",
+   "a|5",
+   "a|portable ssd 1tb(112)$129.99",
+   "a|power bank 20000mah(4.5)$39.99",
+   "a|laptop stand aluminum(167)$45.99",
+   "a|11",
+   "a|smart doorbell camera(4.7)$149.99",
+   "a|clothingbrowse now",
+   "div|submit reviewcancel",
+   "a|explore collection",
+   "a|0",
+   "a|knife set 15-piece(4.6)$69.99"
+  ],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+ "max_steps": 30,
+ "started": 1796543582.211196,
+ "url": "http://localhost:3025",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 31,
+ "applied": [
+  "a|0",
+  "a|explore collection",
+  "a|clothingbrowse now",
+  "a|laptop stand aluminum(167)$45.99",
+  "a|portable ssd 1tb(112)$129.99",
+  "a|wireless headphones(4.5)$79.99",
+  "a|power bank 20000mah(4.5)$39.99",
+  "a|smart doorbell camera(4.7)$149.99"
+ ],
+ "wall_s": 155.0,
+ "eval": {
+  "overall_success": false,
+  "error": "evaluator produced no JSON",
+  "stdout": "",
+  "stderr": ""
+ },
+ "success": false,
+ "checkpoint_rate": 0.0
+}

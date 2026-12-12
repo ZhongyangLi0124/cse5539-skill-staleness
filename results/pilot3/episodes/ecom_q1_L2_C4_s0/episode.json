@@ -1,0 +1,60 @@
+{
+ "episode": "ecom_q1_L2_C4_s0",
+ "project": "ecom",
+ "query_id": 1,
+ "arm": "C4",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_q1_L2",
+ "change": {
+  "name": "ecom_q1_L2",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "relocate",
+  "severity": 1.0,
+  "targets": [
+   "button|sign in"
+  ],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Sign in using either newuser@test.com with password TestPassword123 or 12345@mail.com with password pass, then navigate to the account page.",
+ "max_steps": 30,
+ "started": 1794452419.3354619,
+ "url": "http://localhost:3004",
+ "agent_result": {
+  "success": true,
+  "steps": 10,
+  "execution_time": null,
+  "reason": "done"
+ },
+ "n_clicks": 8,
+ "applied": [
+  "button|sign in"
+ ],
+ "wall_s": 59.1,
+ "eval": {
+  "query_id": 1,
+  "query": "Sign in using either newuser@test.com with password TestPassword123 or 12345@mail.com with password pass, then navigate to the account page.",
+  "overall_success": true,
+  "success_rate": 1.0,
+  "checkpoints": {
+   "cp1_signed_in": true,
+   "cp2_on_account_page": true,
+   "cp3_profile_visible": true
+  },
+  "checkpoints_passed": "3/3",
+  "issues": [],
+  "details": {
+   "signed_in": true,
+   "user_menu_text": "Demo User My Account Sign Out",
+   "on_account_page": true,
+   "account_title": "My Account",
+   "email_displayed": "12345@mail.com"
+  },
+  "agent_claimed_success": true,
+  "execution_time": 42.71,
+  "total_steps": 10
+ },
+ "success": true,
+ "checkpoint_rate": 1.0
+}

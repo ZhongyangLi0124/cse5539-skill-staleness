@@ -1,0 +1,493 @@
+{
+ "query": "Log in with 12345@mail.com and password pass, purchase two Wireless Mouse items and one Smart Doorbell Camera, and use the address 456 Oak Ave, New York, NY 10001, USA during checkout.",
+ "task": "Log in with 12345@mail.com and password pass, purchase two Wireless Mouse items and one Smart Doorbell Camera, and use the address 456 Oak Ave, New York, NY 10001, USA during checkout.",
+ "success": false,
+ "steps": 30,
+ "execution_time": 137.49,
+ "reason": "max_steps",
+ "message": "",
+ "action_history": [
+  {
+   "step": 0,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the email address 12345@mail.com."
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 1,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start the login process"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 2,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name."
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 3,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 4,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name."
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 5,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 6,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 7,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 8,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 9,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 10,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 11,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 12,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 13,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 14,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 15,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 16,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 17,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 18,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 19,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 20,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 21,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 22,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 23,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 24,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name."
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 25,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to start searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 26,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Clicking the search input field to prepare for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 27,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 28,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to activate it for entering the product name 'Wireless Mouse'"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  },
+  {
+   "step": 29,
+   "action": {
+    "action_type": "CLICK",
+    "parameters": {
+     "selector": "input[placeholder='Search products...']"
+    },
+    "reasoning": "Click on the search input field to begin searching for products"
+   },
+   "result": {
+    "success": true,
+    "selector": "input[placeholder='Search products...']",
+    "method": "playwright",
+    "clicked": "input '' (373x33)"
+   }
+  }
+ ],
+ "model": "ByteDance-Seed/UI-TARS-1.5-7B",
+ "arm": "C1"
+}

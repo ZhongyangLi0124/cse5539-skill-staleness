@@ -1,0 +1,54 @@
+{
+ "clicks": [
+  {
+   "t": 1796532632286,
+   "ctl": true,
+   "sig": "a|sign in",
+   "tag": "a",
+   "id": null,
+   "cls": "header-action",
+   "url": "/",
+   "x": 1552,
+   "y": 41,
+   "blocked": false
+  }
+ ],
+ "applied": [
+  "a|electronics"
+ ],
+ "catalog": {
+  "a|marketplace": 422,
+  "a|electronics": 844,
+  "a|home & garden": 844,
+  "a|clothing": 844,
+  "a|books": 844,
+  "a|0": 422,
+  "a|sign in": 422,
+  "a|explore collection": 6,
+  "a|electronicsbrowse now": 6,
+  "a|home & gardenbrowse now": 6,
+  "a|clothingbrowse now": 6,
+  "a|booksbrowse now": 6,
+  "a|view all": 6,
+  "a|wireless headphones(128)$79.99": 6,
+  "a|smart watch pro(89)$299.99": 6,
+  "a|usb-c cable 6ft(256)$12.99": 6,
+  "a|laptop stand aluminum(167)$45.99": 6,
+  "a|wireless mouse(201)$24.99": 6,
+  "a|mechanical keyboard(145)$119.99": 6,
+  "a|4k webcam(78)$89.99": 6,
+  "a|portable ssd 1tb(112)$129.99": 6,
+  "button|subscribe": 6,
+  "a|contact": 422,
+  "a|shipping": 422,
+  "a|returns": 422,
+  "a|faq": 422,
+  "a|about": 422,
+  "a|careers": 422,
+  "a|press": 422,
+  "a|terms": 422,
+  "button|more": 842,
+  "button|sign in": 416,
+  "button|sign up": 416
+ }
+}

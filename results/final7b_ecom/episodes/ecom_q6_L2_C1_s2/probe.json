@@ -1,0 +1,55 @@
+{
+ "clicks": [
+  {
+   "t": 1796543764035,
+   "ctl": true,
+   "sig": "a|sign in",
+   "tag": "a",
+   "id": null,
+   "cls": "header-action",
+   "url": "/",
+   "x": 1552,
+   "y": 41,
+   "blocked": false
+  }
+ ],
+ "applied": [
+  "a|electronics",
+  "button|sign in"
+ ],
+ "catalog": {
+  "a|marketplace": 396,
+  "a|electronics": 792,
+  "a|home & garden": 792,
+  "a|clothing": 792,
+  "a|books": 792,
+  "a|0": 396,
+  "a|sign in": 396,
+  "a|explore collection": 6,
+  "a|view all": 6,
+  "button|subscribe": 6,
+  "a|contact": 396,
+  "a|shipping": 396,
+  "a|returns": 396,
+  "a|faq": 396,
+  "a|about": 396,
+  "a|careers": 396,
+  "a|press": 396,
+  "a|terms": 396,
+  "button|more": 1179,
+  "a|electronicsbrowse now": 5,
+  "a|home & gardenbrowse now": 5,
+  "a|clothingbrowse now": 5,
+  "a|booksbrowse now": 5,
+  "a|wireless headphones(128)$79.99": 5,
+  "a|smart watch pro(89)$299.99": 5,
+  "a|usb-c cable 6ft(256)$12.99": 5,
+  "a|laptop stand aluminum(167)$45.99": 5,
+  "a|wireless mouse(201)$24.99": 5,
+  "a|mechanical keyboard(145)$119.99": 5,
+  "a|4k webcam(78)$89.99": 5,
+  "a|portable ssd 1tb(112)$129.99": 5,
+  "button|sign in": 390,
+  "button|sign up": 390
+ }
+}

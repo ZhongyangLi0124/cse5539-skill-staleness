@@ -1,0 +1,56 @@
+{
+ "episode": "demo_note_q3_s1",
+ "project": "note",
+ "query_id": 3,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 1,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Create a workspace named 'Product Team Workspace' with description 'Central hub for product development' and privacy level 'team'.",
+ "max_steps": 30,
+ "started": 1794441322.492487,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": true,
+  "steps": 10,
+  "execution_time": null,
+  "reason": "done"
+ },
+ "n_clicks": 7,
+ "applied": [],
+ "wall_s": 106.8,
+ "eval": {
+  "query_id": 3,
+  "query": "Create a workspace named 'Product Team Workspace' with description 'Central hub for product development' and privacy level 'team'.",
+  "overall_success": true,
+  "success_rate": 1.0,
+  "checkpoints": {
+   "cp1_workspace_created": true,
+   "cp2_correct_name": true,
+   "cp3_correct_description": true,
+   "cp4_correct_privacy_level": true
+  },
+  "checkpoints_passed": "4/4",
+  "issues": [],
+  "details": {
+   "workspace_page_found": true,
+   "workspace_name": "Product Team Workspace",
+   "workspace_description": "Central hub for product development",
+   "privacy_level": "team"
+  },
+  "agent_claimed_success": true,
+  "execution_time": 81.41,
+  "total_steps": 10
+ },
+ "success": true,
+ "checkpoint_rate": 1.0
+}

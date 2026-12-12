@@ -1,0 +1,60 @@
+{
+ "episode": "demo_note_q4_s0",
+ "project": "note",
+ "query_id": 4,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Navigate to the workspace 'Personal Workspace', create a folder inside it called 'Sprint Documents'.",
+ "max_steps": 30,
+ "started": 1794442145.767555,
+ "url": "http://localhost:3000",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 29,
+ "applied": [],
+ "wall_s": 149.3,
+ "eval": {
+  "query_id": 4,
+  "query": "Navigate to the workspace 'Personal Workspace', create a folder inside it called 'Sprint Documents'.",
+  "overall_success": false,
+  "success_rate": 0.25,
+  "checkpoints": {
+   "cp1_navigated_to_workspace_page": true,
+   "cp2_navigated_to_personal_workspace": false,
+   "cp3_folder_created_successfully": false,
+   "cp4_folder_name_correct": false
+  },
+  "checkpoints_passed": "1/4",
+  "issues": [
+   "Agent did not navigate to Personal Workspace",
+   "Folder count is None, expected 1",
+   "Folder name 'Sprint Documents' not found. Found: []"
+  ],
+  "details": {
+   "workspace_page_reached": true,
+   "personal_workspace_reached": false,
+   "folder_count": null,
+   "folder_names_found": []
+  },
+  "agent_claimed_success": false,
+  "execution_time": 127.83,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.25
+}

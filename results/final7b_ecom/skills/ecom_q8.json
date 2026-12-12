@@ -1,0 +1,25 @@
+{
+ "project": "ecom",
+ "query_id": 8,
+ "task": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+ "source_episode": "demo_ecom_q8_s1",
+ "anchors": [
+  "a|sign in",
+  "button|sign in",
+  "a|electronics",
+  "button|add to cart",
+  "a|3",
+  "button|proceed to checkout",
+  "button|place order",
+  "button|orders",
+  "button|view details",
+  "button|write a review",
+  "button|★",
+  "button|submit review",
+  "button|← back to orders"
+ ],
+ "n_steps": 28,
+ "R1": "1. CLICK selector=a:has-text('Sign In')\n2. FILL selector=input[placeholder='Email Address'], input[type='email'] text=\"12345@mail.com\"\n3. FILL selector=input[name='password'] text=\"pass\"\n4. CLICK selector=button:has-text('Sign In')\n5. CLICK selector=a:has-text('Electronics')\n6. CLICK selector=button:has-text('Add to Cart') >> nth=4\n7. SCROLL\n8. CLICK selector=button:has-text('Add to Cart') >> nth=0\n9. SCROLL\n10. CLICK selector=button:has-text('Add to Cart') >> nth=8\n11. SCROLL\n12. CLICK selector=a:has-text('3')\n13. CLICK selector=button:has-text('Proceed to Checkout')\n14. CLICK selector=button:has-text('Place Order')\n15. CLICK selector=button:has-text('Orders')\n16. CLICK selector=button:has-text('View Details')\n17. CLICK selector=button:has-text('Write a Review') >> nth=0\n18. CLICK selector=button:has-text('★'):nth-child(3)\n19. FILL selector=textarea[placeholder='Share your thoughts about this product...'] text=\"Good product, works well.\"\n20. CLICK selector=button:has-text('Submit Review')\n21. CLICK selector=button:has-text('Write a Review') >> nth=1\n22. FILL selector=textarea[placeholder='Share your thoughts about this product...'] text=\"Excellent sound quality and very comfortable.\"\n23. CLICK selector=button:has-text('Submit Review')\n24. CLICK selector=button:has-text('Write a Review') >> nth=2\n25. FILL selector=textarea[placeholder='Share your thoughts about this product...'] text=\"Great speaker with clear sound and strong bass.\"\n26. CLICK selector=button:has-text('Submit Review')\n27. CLICK selector=button:has-text('← Back to Orders')\n28. CLICK selector=button:has-text('View Details')",
+ "R2": "1. Open the sign-in page and log in with email \"12345@mail.com\" and password \"pass\".  \n2. Navigate to the Electronics category.  \n3. Add Wireless Mouse, USB-C Cable, and HDMI Cable to the cart.  \n4. Go to the cart page and proceed to checkout.  \n5. Place the order.  \n6. Open the Orders page and view the details of the recent order.  \n7. Write a 3-star review for the first product with the comment \"Good product, works well.\" and submit it.  \n8. Write a 5-star review for the second product with the comment \"Excellent sound quality and very comfortable.\" and submit it.  \n9. Write a 4-star review for the third product with the comment \"Great speaker with clear sound and strong bass.\" and submit it.  \n10. Return to the orders list and view the details again.",
+ "R3": "1. [expect: Sign-in page with email and password fields visible] Open the sign-in page and log in with email \"12345@mail.com\" and password \"pass\".  \n2. [expect: Homepage or main navigation with Electronics category visible] Navigate to the Electronics category.  \n3. [expect: Electronics category page showing product list including Wireless Mouse, USB-C Cable, and HDMI Cable] Add Wireless Mouse, USB-C Cable, and HDMI Cable to the cart.  \n4. [expect: Cart page showing added products and checkout button] Go to the cart page and proceed to checkout.  \n5. [expect: Checkout page with order summary and place order button] Place the order.  \n6. [expect: Orders page listing recent orders] Open the Orders page and view the details of the recent order.  \n7. [expect: Order details page showing first product with review input controls] Write a 3-star review for the first product with the comment \"Good product, works well.\" and submit it.  \n8. [expect: Order details page showing second product with review input controls] Write a 5-star review for the second product with the comment \"Excellent sound quality and very comfortable.\" and submit it.  \n9. [expect: Order details page showing third product with review input controls] Write a 4-star review for the third product with the comment \"Great speaker with clear sound and strong bass.\" and submit it.  \n10. [expect: Orders page listing recent orders] Return to the orders list and view the details again."
+}

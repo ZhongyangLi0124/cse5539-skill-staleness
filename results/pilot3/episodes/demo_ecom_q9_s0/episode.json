@@ -1,0 +1,64 @@
+{
+ "episode": "demo_ecom_q9_s0",
+ "project": "ecom",
+ "query_id": 9,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_demo",
+ "change": {
+  "name": "ecom_demo",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "In the Electronics category, sort products by price from high to low and add the second product and the last product to the shopping cart.",
+ "max_steps": 30,
+ "started": 1794443586.7101068,
+ "url": "http://localhost:3005",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 4,
+ "applied": [],
+ "wall_s": 1665.7,
+ "eval": {
+  "query_id": 9,
+  "query": "In the Electronics category, sort products by price from high to low and add the second product and the last product to the shopping cart.",
+  "overall_success": false,
+  "success_rate": 0.6,
+  "checkpoints": {
+   "cp1_navigated_to_electronics": true,
+   "cp2_sorted_by_price_high_to_low": false,
+   "cp3_second_product_added": true,
+   "cp4_last_product_added": true,
+   "cp5_cart_has_two_items": false
+  },
+  "checkpoints_passed": "3/5",
+  "issues": [
+   "Price sorting (high to low) not applied",
+   "Cart has 0 items, expected 2"
+  ],
+  "details": {
+   "electronics_category_found": true,
+   "second_product": "Smart Watch Pro",
+   "second_product_price": 299.99,
+   "second_product_in_cart": true,
+   "last_product": "Network Router WiFi 6",
+   "last_product_price": 129.99,
+   "last_product_in_cart": true,
+   "final_cart_count": 0
+  },
+  "agent_claimed_success": false,
+  "execution_time": 1648.2,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6
+}

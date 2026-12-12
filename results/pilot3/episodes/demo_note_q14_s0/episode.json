@@ -1,0 +1,61 @@
+{
+ "episode": "demo_note_q14_s0",
+ "project": "note",
+ "query_id": 14,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Create a new document titled 'Project Bold Notes', add the text 'Initial project meeting scheduled for January 20, 2026' with the first line as bold text then save the document.",
+ "max_steps": 30,
+ "started": 1794442474.752744,
+ "url": "http://localhost:3001",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 9,
+ "applied": [],
+ "wall_s": 261.6,
+ "eval": {
+  "query_id": 14,
+  "query": "Create a new document titled 'Project Bold Notes', add the text 'Initial project meeting scheduled for January 20, 2026' with the first line as bold text then save the document.",
+  "overall_success": false,
+  "success_rate": 0.6,
+  "checkpoints": {
+   "cp1_document_created": true,
+   "cp2_title_correct": true,
+   "cp3_content_added": false,
+   "cp4_content_has_bold": false,
+   "cp5_document_saved": true
+  },
+  "checkpoints_passed": "3/5",
+  "issues": [
+   "Required text not found. Content: ''",
+   "No bold formatting detected in the content"
+  ],
+  "details": {
+   "document_created": true,
+   "title": "Project Bold Notes",
+   "content": "",
+   "has_bold_formatting": false,
+   "save_clicked": true
+  },
+  "agent_claimed_success": false,
+  "execution_time": 240.23,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6
+}

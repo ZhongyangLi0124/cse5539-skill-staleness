@@ -1,0 +1,63 @@
+{
+ "episode": "demo_note_q6_s1",
+ "project": "note",
+ "query_id": 6,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 1,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Create a new document titled 'Project Alpha Notes', add a tag 'Personal',then save the document in the workspace named Personal Workspace.",
+ "max_steps": 30,
+ "started": 1794441431.900453,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 25,
+ "applied": [],
+ "wall_s": 198.8,
+ "eval": {
+  "query_id": 6,
+  "query": "Create a new document titled 'Project Alpha Notes', add a tag 'Personal',then save the document in the workspace named Personal Workspace.",
+  "overall_success": false,
+  "success_rate": 0.0,
+  "checkpoints": {
+   "cp1_document_created": false,
+   "cp2_title_set": false,
+   "cp3_tag_added": false,
+   "cp4_workspace_assigned": false
+  },
+  "checkpoints_passed": "0/4",
+  "issues": [
+   "Document editor not opened",
+   "Document title is 'None', expected 'Project Alpha Notes'",
+   "Tag 'Personal' not found. Tags found: []",
+   "Workspace 'Personal Workspace' not selected. Found: None"
+  ],
+  "details": {
+   "document_created": false,
+   "document_title": null,
+   "tags_found": [],
+   "tag_input_value": null,
+   "personal_tag_status": "not found",
+   "workspace": null
+  },
+  "agent_claimed_success": false,
+  "execution_time": 174.25,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.0
+}

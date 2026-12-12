@@ -1,0 +1,59 @@
+{
+ "episode": "demo_note_q11_s1",
+ "project": "note",
+ "query_id": 11,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 1,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Navigate to the Advanced Search page, set search query to 'project', select date range 'All time', select tag 'ai' and 'academic', then click search to view filtered results.",
+ "max_steps": 30,
+ "started": 1794442738.1299908,
+ "url": "http://localhost:3001",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 3,
+ "applied": [],
+ "wall_s": 468.3,
+ "eval": {
+  "query_id": 11,
+  "query": "Navigate to the Advanced Search page, set search query to 'project', select date range 'All time', select tag 'ai' and 'academic', then click search to view filtered results.",
+  "overall_success": false,
+  "success_rate": 0.2,
+  "checkpoints": {
+   "cp1_navigated_to_advanced_search": false,
+   "cp2_search_query_set_to_project": true,
+   "cp3_date_range_all_time_selected": false,
+   "cp4_tags_ai_and_academic_selected": false,
+   "cp5_search_executed_and_results_displayed": false
+  },
+  "checkpoints_passed": "1/5",
+  "issues": [
+   "Did not navigate to Advanced Search page",
+   "'All time' date range was not clicked",
+   "Tags not clicked: academic",
+   "Search results page was not displayed"
+  ],
+  "details": {
+   "search_query": "project"
+  },
+  "agent_claimed_success": false,
+  "execution_time": 446.57,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.2
+}

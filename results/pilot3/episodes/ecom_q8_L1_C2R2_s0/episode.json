@@ -1,0 +1,75 @@
+{
+ "episode": "ecom_q8_L1_C2R2_s0",
+ "project": "ecom",
+ "query_id": 8,
+ "arm": "C2R2",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_q8_L1",
+ "change": {
+  "name": "ecom_q8_L1",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "relocate",
+  "severity": 1.0,
+  "targets": [
+   "a|settings",
+   "a|4",
+   "a|documentation",
+   "a|rug area 5x7(4.7)$99.99",
+   "a|12",
+   "a|notespace",
+   "a|mechanical keyboard(145)$119.99",
+   "a|laptop stand aluminum(167)$45.99",
+   "button|copy link",
+   "a|8",
+   "button|literature-review(1)",
+   "button|copy",
+   "a|wireless earbuds(4.7)$89.99"
+  ],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+ "max_steps": 30,
+ "started": 1794451113.411191,
+ "url": "http://localhost:3003",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 1,
+ "applied": [
+  "a|laptop stand aluminum(167)$45.99",
+  "a|mechanical keyboard(145)$119.99"
+ ],
+ "wall_s": 442.9,
+ "eval": {
+  "query_id": 8,
+  "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+  "overall_success": false,
+  "success_rate": 0.0,
+  "checkpoints": {
+   "cp1_logged_in": false,
+   "cp2_items_added_to_cart": false,
+   "cp3_checkout_completed": false,
+   "cp4_order_found_in_history": false,
+   "cp5_reviews_submitted": false
+  },
+  "checkpoints_passed": "0/5",
+  "issues": [
+   "Login incomplete - email:False, password:False, submitted:False",
+   "Missing items in cart: ['wireless mouse', 'usb-c cable', 'hdmi cable']",
+   "Checkout not initiated",
+   "Order history not accessed",
+   "Reviews not submitted (found 0 review actions)"
+  ],
+  "details": {},
+  "agent_claimed_success": false,
+  "execution_time": 430.53,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.0
+}

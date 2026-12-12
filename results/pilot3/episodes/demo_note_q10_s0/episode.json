@@ -1,0 +1,67 @@
+{
+ "episode": "demo_note_q10_s0",
+ "project": "note",
+ "query_id": 10,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Create a document titled 'Research Summary Q1 2026', add a heading 'Key Findings', write the following paragraphs: 'Our Q1 research indicates strong market demand for AI-powered productivity tools. Survey results show 78% of respondents are willing to adopt AI assistants in their workflow.', add tags 'research', 'quarterly', and 'analysis', then save the document.",
+ "max_steps": 30,
+ "started": 1794442315.483496,
+ "url": "http://localhost:3001",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 8,
+ "applied": [],
+ "wall_s": 157.7,
+ "eval": {
+  "query_id": 10,
+  "query": "Create a document titled 'Research Summary Q1 2026', add a heading 'Key Findings', write the following paragraphs: 'Our Q1 research indicates strong market demand for AI-powered productivity tools. Survey results show 78% of respondents are willing to adopt AI assistants in their workflow.', add tags 'research', 'quarterly', and 'analysis', then save the document.",
+  "overall_success": false,
+  "success_rate": 0.8,
+  "checkpoints": {
+   "cp1_document_created": true,
+   "cp2_title_set": true,
+   "cp3_heading_added": true,
+   "cp4_paragraph_added": true,
+   "cp5_tags_added": false
+  },
+  "checkpoints_passed": "4/5",
+  "issues": [
+   "Missing tags: quarterly, research"
+  ],
+  "details": {
+   "document_created": true,
+   "title": "Research Summary Q1 2026",
+   "heading": "Key Findings",
+   "paragraph_added": true,
+   "tags_found": [
+    "analysis"
+   ],
+   "tags_required": [
+    "research",
+    "quarterly",
+    "analysis"
+   ]
+  },
+  "agent_claimed_success": false,
+  "execution_time": 136.24,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.8
+}

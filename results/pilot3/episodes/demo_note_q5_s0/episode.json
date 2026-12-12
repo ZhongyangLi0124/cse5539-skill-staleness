@@ -1,0 +1,59 @@
+{
+ "episode": "demo_note_q5_s0",
+ "project": "note",
+ "query_id": 5,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Navigate to the workspace 'Personal Workspace', create a folder inside it called 'Sprint Documents', and create a new document titled 'Sprint 12 Retrospective' with content: 'What went well: Team collaboration improved significantly. What to improve: Need better estimation for complex tasks. Action items: Implement story point poker for sprint planning.' inside this folder.",
+ "max_steps": 30,
+ "started": 1794442085.805529,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 28,
+ "applied": [],
+ "wall_s": 162.0,
+ "eval": {
+  "query_id": 5,
+  "query": "Navigate to the workspace 'Personal Workspace', create a folder inside it called 'Sprint Documents', and create a new document titled 'Sprint 12 Retrospective' with content: 'What went well: Team collaboration improved significantly. What to improve: Need better estimation for complex tasks. Action items: Implement story point poker for sprint planning.' inside this folder.",
+  "overall_success": false,
+  "success_rate": 0.2,
+  "checkpoints": {
+   "cp1_navigated_to_personal_workspace": true,
+   "cp2_folder_created": false,
+   "cp3_document_created_with_title": false,
+   "cp4_document_content_added": false,
+   "cp5_document_saved_in_folder": false
+  },
+  "checkpoints_passed": "1/5",
+  "issues": [
+   "Sprint Documents folder not created",
+   "Document title 'Sprint 12 Retrospective' not set",
+   "Document content not added or incomplete",
+   "Document not saved in Sprint Documents folder"
+  ],
+  "details": {
+   "navigated_to_personal_workspace": true
+  },
+  "agent_claimed_success": false,
+  "execution_time": 141.8,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.2
+}

@@ -1,0 +1,14 @@
+{
+ "project": "note",
+ "query_id": 3,
+ "task": "Create a workspace named 'Product Team Workspace' with description 'Central hub for product development' and privacy level 'team'.",
+ "source_episode": "demo_note_q3_s1",
+ "anchors": [
+  "a|workspaces",
+  "button|create workspace"
+ ],
+ "n_steps": 7,
+ "R1": "1. CLICK selector=a[title='Workspaces']\n2. CLICK selector=button:has-text('Create Workspace')\n3. FILL selector=#name text=\"Product Team Workspace\"\n4. FILL selector=#description text=\"Central hub for product development\"\n5. CLICK selector=label:has-text('Team')\n6. CLICK selector=button:has-text('Create Workspace')\n7. DONE",
+ "R2": "1. Open the Workspaces section.  \n2. Start creating a new workspace.  \n3. Enter the name \"Product Team Workspace\".  \n4. Enter the description \"Central hub for product development\".  \n5. Set the privacy level to Team.  \n6. Confirm and create the workspace.",
+ "R3": "1. [expect: Workspaces section visible with a \"New Workspace\" button] Open the Workspaces section.  \n2. [expect: Workspaces section with \"New Workspace\" button visible] Start creating a new workspace.  \n3. [expect: New workspace creation form visible with a \"Name\" input field] Enter the name \"Product Team Workspace\".  \n4. [expect: New workspace creation form visible with a \"Description\" input field] Enter the description \"Central hub for product development\".  \n5. [expect: New workspace creation form visible with a \"Privacy Level\" dropdown or selector] Set the privacy level to Team.  \n6. [expect: New workspace creation form visible with a \"Create\" or \"Confirm\" button] Confirm and create the workspace."
+}

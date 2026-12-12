@@ -1,0 +1,73 @@
+{
+ "clicks": [
+  {
+   "t": 1796527262339,
+   "ctl": true,
+   "sig": "button|new note",
+   "tag": "button",
+   "id": null,
+   "cls": "btn-new-doc",
+   "url": "/dashboard",
+   "x": 1194,
+   "y": 32,
+   "blocked": false
+  },
+  {
+   "t": 1796527277069,
+   "ctl": false,
+   "sig": "input|untitled document",
+   "tag": "input",
+   "id": null,
+   "cls": "title-input",
+   "url": "/editor",
+   "x": 960,
+   "y": 105,
+   "blocked": false
+  }
+ ],
+ "applied": [
+  "button|save document",
+  "button|heading 1"
+ ],
+ "catalog": {
+  "a|notespace": 30,
+  "button|new note": 30,
+  "a|dashboard": 60,
+  "a|advanced search": 30,
+  "a|templates": 30,
+  "a|notebooks": 60,
+  "a|workspaces": 30,
+  "button|switch to dark mode": 30,
+  "a|settings": 30,
+  "button|blank notestart from scratch": 5,
+  "button|from templateuse a template": 5,
+  "button|advanced searchfind with filters": 5,
+  "button|workspacecollaborate with team": 5,
+  "button|view all": 5,
+  "button|edit": 30,
+  "button|share": 30,
+  "a|workspace": 30,
+  "a|search": 30,
+  "a|account settings": 30,
+  "a|preferences": 30,
+  "a|privacy": 30,
+  "a|help center": 30,
+  "a|documentation": 30,
+  "a|api": 30,
+  "a|support": 30,
+  "button|cancel": 25,
+  "button|save document": 25,
+  "button|add tag": 25,
+  "button|bold (ctrl+b)": 25,
+  "button|italic (ctrl+i)": 25,
+  "button|underline (ctrl+u)": 25,
+  "button|strikethrough": 25,
+  "button|heading 1": 25,
+  "button|heading 2": 25,
+  "button|bullet list": 25,
+  "button|numbered list": 25,
+  "button|insert link": 25,
+  "button|insert image": 25,
+  "button|more": 48
+ }
+}

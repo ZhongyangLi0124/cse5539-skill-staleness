@@ -1,0 +1,82 @@
+{
+ "2": [
+  {
+   "level": "L0",
+   "site": "results/final7b_note/sites/note_q2_L0",
+   "targets": [],
+   "overlap": 0.0
+  },
+  {
+   "level": "L1",
+   "site": "results/final7b_note/sites/note_q2_L1",
+   "targets": [
+    "button|preferences",
+    "button|heading 2",
+    "button|create another",
+    "button|use template",
+    "button|done"
+   ],
+   "overlap": 0.0
+  },
+  {
+   "level": "L2",
+   "site": "results/final7b_note/sites/note_q2_L2",
+   "targets": [
+    "button|heading 1",
+    "button|save document"
+   ],
+   "overlap": 0.4
+  },
+  {
+   "level": "L3",
+   "site": "results/final7b_note/sites/note_q2_L3",
+   "targets": [
+    "button|new note",
+    "button|heading 1",
+    "button|save document",
+    "button|edit",
+    "a|dashboard"
+   ],
+   "overlap": 1.0
+  }
+ ],
+ "7": [
+  {
+   "level": "L0",
+   "site": "results/final7b_note/sites/note_q7_L0",
+   "targets": [],
+   "overlap": 0.0
+  },
+  {
+   "level": "L1",
+   "site": "results/final7b_note/sites/note_q7_L1",
+   "targets": [
+    "button|ai(1)",
+    "button|insert image",
+    "button|change avatar",
+    "button|underline (ctrl+u)"
+   ],
+   "overlap": 0.0
+  },
+  {
+   "level": "L2",
+   "site": "results/final7b_note/sites/note_q7_L2",
+   "targets": [
+    "button|bullet list",
+    "button|edit"
+   ],
+   "overlap": 0.5
+  },
+  {
+   "level": "L3",
+   "site": "results/final7b_note/sites/note_q7_L3",
+   "targets": [
+    "button|new note",
+    "button|bullet list",
+    "button|save document",
+    "button|edit"
+   ],
+   "overlap": 1.0
+  }
+ ]
+}

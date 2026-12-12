@@ -1,0 +1,84 @@
+{
+ "episode": "demo_note_q15_s0",
+ "project": "note",
+ "query_id": 15,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Complete the following workflow: create a workspace named “Project Alpha”, create a folder named “Planning Documents”, create a document named “Project Charter” inside that folder with an H2 heading “Project Overview” followed by the paragraph “Project Alpha aims to deliver a next-generation analytics platform by Q3 2026.”, then an H2 heading “Objectives” followed by the paragraph “Increase user engagement by 40%, reduce data processing time by 60%, and improve system reliability to 99.9% uptime.”, add the tags “project”, “planning”, and “alpha” to the document, save the document without associating it with any workspace, and generate a view-only shareable link that expires in 30 days.",
+ "max_steps": 30,
+ "started": 1794442410.383287,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 21,
+ "applied": [],
+ "wall_s": 149.5,
+ "eval": {
+  "query_id": 15,
+  "query": "Complete the following workflow: create a workspace named “Project Alpha”, create a folder named “Planning Documents”, create a document named “Project Charter” inside that folder with an H2 heading “Project Overview” followed by the paragraph “Project Alpha aims to deliver a next-generation analytics platform by Q3 2026.”, then an H2 heading “Objectives” followed by the paragraph “Increase user engagement by 40%, reduce data processing time by 60%, and improve system reliability to 99.9% uptime.”, add the tags “project”, “planning”, and “alpha” to the document, save the document without associating it with any workspace, and generate a view-only shareable link that expires in 30 days.",
+  "overall_success": false,
+  "success_rate": 0.6666666666666666,
+  "checkpoints": {
+   "cp1_workspace_created": false,
+   "cp2_folder_created": true,
+   "cp3_document_structure": false,
+   "cp4_tags_added": true,
+   "cp5_saved_no_workspace": true,
+   "cp6_shareable_link": true
+  },
+  "checkpoints_passed": "4/6",
+  "issues": [
+   "Workspace 'Project Alpha' not found",
+   "Document title 'Project Charter' not found",
+   "H2 heading 'Project Overview' not found",
+   "H2 heading 'Objectives' not found",
+   "First paragraph content incomplete",
+   "Second paragraph content incomplete"
+  ],
+  "details": {
+   "workspace_name_entered": true,
+   "folder_name_entered": true,
+   "title_check": false,
+   "project_overview_heading": false,
+   "objectives_heading": false,
+   "paragraph_1": false,
+   "paragraph_2": false,
+   "tags_entered": [
+    "project",
+    "planning",
+    "alpha"
+   ],
+   "expected_tags": [
+    "project",
+    "planning",
+    "alpha"
+   ],
+   "save_button_clicked": true,
+   "workspace_selected": null,
+   "share_action_found": true,
+   "view_only_mentioned": true,
+   "30_day_expiration": true,
+   "share_ui_found": true
+  },
+  "agent_claimed_success": false,
+  "execution_time": 129.03,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6666666666666666
+}

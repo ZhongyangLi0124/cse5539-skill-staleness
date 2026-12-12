@@ -1,0 +1,69 @@
+{
+ "episode": "ecom_q8_L2_C1_s0",
+ "project": "ecom",
+ "query_id": 8,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_q8_L2",
+ "change": {
+  "name": "ecom_q8_L2",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "relocate",
+  "severity": 1.0,
+  "targets": [
+   "button|add to cart",
+   "a|3",
+   "a|electronics",
+   "button|submit review",
+   "button|← back to orders",
+   "button|place order"
+  ],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+ "max_steps": 30,
+ "started": 1794450430.31302,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 30,
+ "applied": [
+  "a|electronics",
+  "button|add to cart"
+ ],
+ "wall_s": 116.3,
+ "eval": {
+  "query_id": 8,
+  "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+  "overall_success": false,
+  "success_rate": 0.6,
+  "checkpoints": {
+   "cp1_logged_in": true,
+   "cp2_items_added_to_cart": true,
+   "cp3_checkout_completed": false,
+   "cp4_order_found_in_history": true,
+   "cp5_reviews_submitted": false
+  },
+  "checkpoints_passed": "3/5",
+  "issues": [
+   "Checkout not initiated",
+   "Reviews not submitted (found 0 review actions)"
+  ],
+  "details": {
+   "login": "Successfully logged in with 12345@mail.com",
+   "cart_items": "All three required items added to cart",
+   "order_history": "Order found in history"
+  },
+  "agent_claimed_success": false,
+  "execution_time": 91.14,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6
+}

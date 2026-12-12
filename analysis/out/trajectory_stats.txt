@@ -1,0 +1,116 @@
+episodes 252
+
+== per arm (all workflows, all levels)
+C1 n=84 steps 30.0 repeat-frac 0.98 longest-run 28.7 run>=10 1.00 fail-frac 0.85 DONE 0.00 hit30 0.98 reason-nonempty 0.69
+C2R1 n=84 steps 26.9 repeat-frac 0.85 longest-run 22.0 run>=10 0.77 fail-frac 0.91 DONE 0.07 hit30 0.82 reason-nonempty 0.61
+C4 n=84 steps 27.7 repeat-frac 0.87 longest-run 22.0 run>=10 0.88 fail-frac 0.90 DONE 0.07 hit30 0.86 reason-nonempty 0.61
+
+== per workflow x arm x level: cp | skill steps matched in order / skill length | longest run
+ecom_q1  C1    0.67|0.7/14|29  0.67|1.0/14|29  0.67|0.7/14|29  0.67|0.0/14|13
+ecom_q1  C2R1  1.00|1.0/14|7  1.00|1.0/14|8  0.67|1.0/14|9  0.67|1.0/14|30
+ecom_q1  C4    1.00|1.0/14|4  1.00|1.0/14|6  0.67|1.0/14|12  0.67|1.0/14|30
+ecom_q6  C1    0.20|0.0/28|29  0.20|1.0/28|29  0.20|0.0/28|29  0.40|0.0/28|30
+ecom_q6  C2R1  0.20|1.0/28|29  0.20|0.7/28|29  0.20|1.0/28|29  0.53|1.0/28|23
+ecom_q6  C4    0.20|1.0/28|15  0.20|1.0/28|16  0.20|1.0/28|29  0.60|1.0/28|27
+ecom_q8  C1    0.00|0.0/28|29  0.00|0.0/28|28  0.00|0.0/28|29  0.00|0.0/28|19
+ecom_q8  C2R1  0.00|1.0/28|29  0.00|1.0/28|29  0.00|1.0/28|29  0.00|1.0/28|15
+ecom_q8  C4    0.00|1.0/28|29  0.00|1.0/28|29  0.00|1.0/28|29  0.00|1.0/28|18
+note_q2  C1    0.17|0.0/22|30  0.17|0.0/22|30  0.17|0.0/22|30  0.17|0.0/22|30
+note_q2  C2R1  0.33|2.0/22|14  0.33|2.0/22|6  0.33|2.0/22|4  0.17|0.0/22|30
+note_q2  C4    0.33|2.0/22|14  0.33|2.0/22|14  0.33|2.0/22|8  0.17|0.0/22|30
+note_q7  C1    0.25|0.0/11|30  0.25|0.0/11|30  0.21|0.0/11|30  0.21|0.0/11|30
+note_q7  C2R1  0.25|0.0/11|30  0.25|0.0/11|30  0.25|0.0/11|30  0.25|0.0/11|30
+note_q7  C4    0.21|0.0/11|30  0.25|0.0/11|30  0.25|0.0/11|30  0.25|0.0/11|30
+
+== which checkpoints pass (rate) per workflow x arm x level
+ecom_q1  C1    L0 cp1=1.00 cp2=1.00 cp3=0.00
+ecom_q1  C1    L1 cp1=1.00 cp2=1.00 cp3=0.00
+ecom_q1  C1    L2 cp1=1.00 cp2=1.00 cp3=0.00
+ecom_q1  C1    L3 cp1=1.00 cp2=1.00 cp3=0.00
+ecom_q1  C2R1  L0 cp1=1.00 cp2=1.00 cp3=1.00
+ecom_q1  C2R1  L1 cp1=1.00 cp2=1.00 cp3=1.00
+ecom_q1  C2R1  L2 cp1=1.00 cp2=1.00 cp3=0.00
+ecom_q1  C2R1  L3 cp1=1.00 cp2=1.00 cp3=0.00
+ecom_q1  C4    L0 cp1=1.00 cp2=1.00 cp3=1.00
+ecom_q1  C4    L1 cp1=1.00 cp2=1.00 cp3=1.00
+ecom_q1  C4    L2 cp1=1.00 cp2=1.00 cp3=0.00
+ecom_q1  C4    L3 cp1=1.00 cp2=1.00 cp3=0.00
+   names: ['cp1_signed_in', 'cp2_on_account_page', 'cp3_profile_visible']
+ecom_q6  C1    L0 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C1    L1 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C1    L2 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C1    L3 cp1=0.00 cp2=1.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C2R1  L0 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C2R1  L1 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C2R1  L2 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C2R1  L3 cp1=0.00 cp2=1.00 cp3=0.67 cp4=1.00 cp5=0.00
+ecom_q6  C4    L0 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C4    L1 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C4    L2 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00 cp5=0.00
+ecom_q6  C4    L3 cp1=0.00 cp2=1.00 cp3=1.00 cp4=1.00 cp5=0.00
+   names: ['cp1_logged_in', 'cp2_wireless_mouse_in_cart', 'cp3_smart_doorbell_in_cart', 'cp4_reached_checkout', 'cp5_used_correct_address']
+ecom_q8  C1    L0 
+ecom_q8  C1    L1 
+ecom_q8  C1    L2 
+ecom_q8  C1    L3 
+ecom_q8  C2R1  L0 
+ecom_q8  C2R1  L1 
+ecom_q8  C2R1  L2 
+ecom_q8  C2R1  L3 
+ecom_q8  C4    L0 
+ecom_q8  C4    L1 
+ecom_q8  C4    L2 
+ecom_q8  C4    L3 
+   names: []
+note_q2  C1    L0 cp1=0.00 cp2=0.00 cp3=1.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C1    L1 cp1=0.00 cp2=0.00 cp3=1.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C1    L2 cp1=0.00 cp2=0.00 cp3=1.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C1    L3 cp1=0.00 cp2=0.00 cp3=1.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C2R1  L0 cp1=1.00 cp2=1.00 cp3=0.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C2R1  L1 cp1=1.00 cp2=1.00 cp3=0.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C2R1  L2 cp1=1.00 cp2=1.00 cp3=0.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C2R1  L3 cp1=0.00 cp2=0.00 cp3=1.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C4    L0 cp1=1.00 cp2=1.00 cp3=0.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C4    L1 cp1=1.00 cp2=1.00 cp3=0.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C4    L2 cp1=1.00 cp2=1.00 cp3=0.00 cp4=0.00 cp5=0.00 cp6=0.00
+note_q2  C4    L3 cp1=0.00 cp2=0.00 cp3=1.00 cp4=0.00 cp5=0.00 cp6=0.00
+   names: ['cp1_document_created', 'cp2_title_set', 'cp3_heading_added', 'cp4_first_paragraph', 'cp5_second_paragraph', 'cp6_document_saved']
+note_q7  C1    L0 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C1    L1 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C1    L2 cp1=0.00 cp2=0.00 cp3=0.00 cp4=0.83
+note_q7  C1    L3 cp1=0.00 cp2=0.00 cp3=0.00 cp4=0.83
+note_q7  C2R1  L0 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C2R1  L1 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C2R1  L2 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C2R1  L3 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C4    L0 cp1=0.00 cp2=0.00 cp3=0.00 cp4=0.83
+note_q7  C4    L1 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C4    L2 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+note_q7  C4    L3 cp1=0.00 cp2=0.00 cp3=0.00 cp4=1.00
+   names: ['cp1_document_created', 'cp2_title_correct', 'cp3_bullet_points_added', 'cp4_document_saved']
+
+== repair language in reasoning (fraction of episodes with >=1 match)
+C1 L0 0.00 n=21
+C1 L1 0.00 n=21
+C1 L2 0.00 n=21
+C1 L3 0.00 n=21
+C2R1 L0 0.00 n=21
+C2R1 L1 0.00 n=21
+C2R1 L2 0.00 n=21
+C2R1 L3 0.10 n=21
+C4 L0 0.00 n=21
+C4 L1 0.00 n=21
+C4 L2 0.00 n=21
+C4 L3 0.10 n=21
+
+== sample of first 4 actions, L3 skill arms
+ecom_q1 0 [('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')")] fail=30 longest=30
+ecom_q1 1 [('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')")] fail=30 longest=30
+ecom_q6 0 [('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')")] fail=28 longest=27
+ecom_q6 1 [('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')")] fail=28 longest=27
+ecom_q8 0 [('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')")] fail=28 longest=14
+ecom_q8 1 [('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')"), ('CLICK', "a:has-text('Sign In')")] fail=28 longest=15
+note_q2 0 [('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')")] fail=30 longest=30
+note_q2 1 [('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')")] fail=30 longest=30
+note_q7 0 [('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')")] fail=30 longest=30
+note_q7 1 [('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')"), ('CLICK', "button:has-text('Blank Note Start from scratch')")] fail=30 longest=30

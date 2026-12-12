@@ -1,0 +1,59 @@
+{
+ "episode": "demo_ecom_q11_s0",
+ "project": "ecom",
+ "query_id": 11,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_demo",
+ "change": {
+  "name": "ecom_demo",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Create a new account with the email newcustomer@test.com and password pass, purchase one Wireless Mouse, use the address 456 Oak Ave, New York, NY 10001, USA, and pay using any credit card number ending in 1234.",
+ "max_steps": 30,
+ "started": 1794443470.2419682,
+ "url": "http://localhost:3006",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 3,
+ "applied": [],
+ "wall_s": 434.6,
+ "eval": {
+  "query_id": 11,
+  "query": "Create a new account with the email newcustomer@test.com and password pass, purchase one Wireless Mouse, use the address 456 Oak Ave, New York, NY 10001, USA, and pay using any credit card number ending in 1234.",
+  "overall_success": false,
+  "success_rate": 0.4,
+  "checkpoints": {
+   "cp1_account_created": true,
+   "cp2_product_added_to_cart": true,
+   "cp3_checkout_with_address": false,
+   "cp4_payment_completed": false,
+   "cp5_order_placed": false
+  },
+  "checkpoints_passed": "2/5",
+  "issues": [
+   "Required address not entered during checkout",
+   "Credit card ending in 1234 not detected in payment",
+   "No order confirmation detected"
+  ],
+  "details": {
+   "logged_in_as_new_customer": true,
+   "wireless_mouse_in_cart": true
+  },
+  "agent_claimed_success": false,
+  "execution_time": 413.72,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.4
+}

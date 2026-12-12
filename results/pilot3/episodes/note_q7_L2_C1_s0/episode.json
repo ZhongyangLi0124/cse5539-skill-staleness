@@ -1,0 +1,72 @@
+{
+ "episode": "note_q7_L2_C1_s0",
+ "project": "note",
+ "query_id": 7,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_q7_L2",
+ "change": {
+  "name": "note_q7_L2",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "relocate",
+  "severity": 1.0,
+  "targets": [
+   "button|bullet list",
+   "button|edit"
+  ],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Create and save a document titled 'Technical Specification v2', with the following bullet points 1. Social media strategy 2. Email campaign 3Influencer partnerships",
+ "max_steps": 30,
+ "started": 1794444295.659188,
+ "url": "http://localhost:3003",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 10,
+ "applied": [
+  "button|edit",
+  "button|bullet list"
+ ],
+ "wall_s": 178.9,
+ "eval": {
+  "query_id": 7,
+  "query": "Create and save a document titled 'Technical Specification v2', with the following bullet points 1. Social media strategy 2. Email campaign 3Influencer partnerships",
+  "overall_success": false,
+  "success_rate": 0.75,
+  "checkpoints": {
+   "cp1_document_created": true,
+   "cp2_title_correct": true,
+   "cp3_bullet_points_added": false,
+   "cp4_document_saved": true
+  },
+  "checkpoints_passed": "3/4",
+  "issues": [
+   "Missing bullet point: '1. Social media strategy'",
+   "Missing bullet point: '2. Email campaign'",
+   "Missing bullet point: '3. Influencer partnerships'"
+  ],
+  "details": {
+   "document_created": true,
+   "title_found": "Technical Specification v2",
+   "title_found_in": "step_10_20261111@194619997504_raw.html",
+   "bullet_points": {
+    "social_media_strategy": false,
+    "email_campaign": false,
+    "influencer_partnerships": false,
+    "found_in_step": null
+   },
+   "save_method": "auto_save"
+  },
+  "agent_claimed_success": false,
+  "execution_time": 152.8,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.75
+}

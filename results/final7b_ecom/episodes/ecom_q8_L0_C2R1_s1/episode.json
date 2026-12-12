@@ -1,0 +1,39 @@
+{
+ "episode": "ecom_q8_L0_C2R1_s1",
+ "project": "ecom",
+ "query_id": 8,
+ "arm": "C2R1",
+ "model": "ByteDance-Seed/UI-TARS-1.5-7B",
+ "seed": 1,
+ "site": "results/final7b_ecom/sites/ecom_q8_L0",
+ "change": {
+  "name": "ecom_q8_L0",
+  "base_site": "run/ecom_site",
+  "mode": "none",
+  "severity": 1.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+ "max_steps": 30,
+ "started": 1796544378.5562701,
+ "url": "http://localhost:3026",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 1,
+ "applied": [],
+ "wall_s": 481.6,
+ "eval": {
+  "overall_success": false,
+  "error": "evaluator produced no JSON",
+  "stdout": "",
+  "stderr": ""
+ },
+ "success": false,
+ "checkpoint_rate": 0.0
+}

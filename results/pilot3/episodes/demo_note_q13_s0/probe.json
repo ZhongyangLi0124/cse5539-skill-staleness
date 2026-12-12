@@ -1,0 +1,93 @@
+{
+ "clicks": [
+  {
+   "t": 1794442081363,
+   "ctl": true,
+   "sig": "button|switch to dark mode",
+   "tag": "button",
+   "id": null,
+   "cls": "nav-link",
+   "url": "/dashboard",
+   "x": 1520,
+   "y": 32,
+   "blocked": false
+  },
+  {
+   "t": 1794442084507,
+   "ctl": true,
+   "sig": "button|switch to light mode",
+   "tag": "button",
+   "id": null,
+   "cls": "nav-link",
+   "url": "/dashboard",
+   "x": 1520,
+   "y": 32,
+   "blocked": false
+  },
+  {
+   "t": 1794442087507,
+   "ctl": true,
+   "sig": "button|switch to dark mode",
+   "tag": "button",
+   "id": null,
+   "cls": "nav-link",
+   "url": "/dashboard",
+   "x": 1520,
+   "y": 32,
+   "blocked": false
+  },
+  {
+   "t": 1794442090474,
+   "ctl": true,
+   "sig": "button|switch to light mode",
+   "tag": "button",
+   "id": null,
+   "cls": "nav-link",
+   "url": "/dashboard",
+   "x": 1520,
+   "y": 32,
+   "blocked": false
+  },
+  {
+   "t": 1794442093307,
+   "ctl": true,
+   "sig": "button|switch to dark mode",
+   "tag": "button",
+   "id": null,
+   "cls": "nav-link",
+   "url": "/dashboard",
+   "x": 1520,
+   "y": 32,
+   "blocked": false
+  }
+ ],
+ "applied": [],
+ "catalog": {
+  "a|notespace": 18,
+  "button|new note": 18,
+  "a|dashboard": 36,
+  "a|advanced search": 18,
+  "a|templates": 18,
+  "a|notebooks": 36,
+  "a|workspaces": 18,
+  "button|switch to dark mode": 9,
+  "a|settings": 18,
+  "button|blank notestart from scratch": 18,
+  "button|from templateuse a template": 18,
+  "button|advanced searchfind with filters": 18,
+  "button|workspacecollaborate with team": 18,
+  "button|view all": 18,
+  "button|edit": 108,
+  "button|share": 108,
+  "a|workspace": 18,
+  "a|search": 18,
+  "a|account settings": 18,
+  "a|preferences": 18,
+  "a|privacy": 18,
+  "a|help center": 18,
+  "a|documentation": 18,
+  "a|api": 18,
+  "a|support": 18,
+  "button|switch to light mode": 9
+ }
+}

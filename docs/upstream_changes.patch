@@ -1,0 +1,295 @@
+--- upstream/note_agent.py
++++ ours/note_agent.py
+@@ -203,7 +203,7 @@
+ ```
+ """
+         else:
+-            prompt += f"""```json
++            prompt += ("""```json
+ { 
+     "action_type": "CLICK",
+     "parameters": { 
+@@ -233,7 +233,8 @@
+ - **Click at the CENTER of elements** for better accuracy (not edges)
+ - **For large buttons/cards**, aim for the visual center
+ - If previous action didn't work, try adjusting coordinates by 50-100 pixels or use a different approach
+-"""
++""".replace("{self.controller.viewport_width}", str(self.controller.viewport_width))
++   .replace("{self.controller.viewport_height}", str(self.controller.viewport_height)))  # patched: upstream makes this an f-string although it contains literal JSON braces, which raises at runtime
+         
+         prompt += "\n**For FILL actions:**\n"
+         
+@@ -262,7 +263,7 @@
+ Then use TYPE to input text.
+ """
+         
+-        prompt += f"""
++        prompt += ("""
+ **For TYPE actions:**
+ ```json
+ { 
+@@ -291,7 +292,8 @@
+ - Common shortcuts: `{modifier_key}+Z` (undo), `{modifier_key}+Shift+Z` (redo)
+ 
+ **Important guidelines:**
+-"""
++""".replace("{modifier_key}", modifier_key)
++   .replace("{modifier_name}", modifier_name))  # patched: upstream makes this an f-string although it contains literal JSON braces, which raises at runtime
+         
+         if self.use_dom:
+             prompt += """- **CLICK**: Always prefer `selector`, only use `x,y` as fallback
+@@ -394,6 +396,31 @@
+                     prompt += "  - Use alternative UI elements\n"
+                     prompt += "  - Use coordinates if selector keeps timing out\n"
+ 
++        # The controls actually present. Without this the model guesses at
++        # wording and asks for buttons that do not exist; the released agent
++        # saves this information to disk but never sends it.
++        elements = observation.get("elements") or []
++        if elements:
++            prompt += (
++                "\nControls currently on the page. Copy the selector exactly as given "
++                "-- it is known to resolve; one you compose yourself may not:\n"
++            )
++            for el in elements:
++                label = el.get("label") or ""
++                sel = el.get("sel")
++                if not label or not sel:
++                    continue
++                where = "" if el.get("onscreen") else "  [scroll down to reach]"
++                kind = f"/{el['type']}" if el.get("type") else ""
++                prompt += (
++                    f"  - {el['tag']}{kind} \"{label}\"  selector: {sel}"
++                    f"  at ({el['x']}, {el['y']}){where}\n"
++                )
++            prompt += (
++                "\nIf what you need is not in that list, it is not on this page: "
++                "navigate somewhere else or scroll, rather than asking for it again.\n"
++            )
++
+         prompt += "\nPlease analyze the screenshots (current and recent history) and decide the next action. Output ONLY the JSON action without any additional text."
+ 
+         return prompt
+--- upstream/playwright_controller.py
++++ ours/playwright_controller.py
+@@ -32,6 +32,7 @@
+         action_max_retries: int = 3,
+         action_retry_min_delay: float = 1.0,
+         action_retry_max_delay: float = 3.0,
++        selector_timeout_ms: int = 10000,
+     ):
+         
+         self.headless = headless
+@@ -47,6 +48,7 @@
+         self.action_max_retries = action_max_retries  
+         self.action_retry_min_delay = action_retry_min_delay  
+         self.action_retry_max_delay = action_retry_max_delay  
++        self.selector_timeout_ms = selector_timeout_ms
+         
+         self.playwright = None
+         self.browser: Optional[Browser] = None
+@@ -343,6 +345,71 @@
+             
+             return {"success": False, "error": f"Navigation failed: {error_msg}"}
+         
++    async def _resolve_click_target(self, selector: str) -> Dict:
++        """Pick which element a selector means, and refuse ones that mean nothing.
++
++        Playwright's :has-text() matches ancestors, so a model asking for
++        `div:has-text('Workspace')` resolves first to a page-sized container.
++        page.click() then clicks that container, reports success, and nothing
++        happens -- the agent sees an unchanged screen and a success, and
++        repeats the same no-op until the step budget runs out. We observed
++        exactly that: 25 identical "successful" clicks in one episode.
++
++        So: among the visible matches, take the smallest, which is the most
++        specific element carrying the text. And if even that covers most of
++        the viewport, it is not a control -- say so, so the agent gets an
++        error it can act on instead of silent nothing.
++
++        Identical for every arm, and it narrows selectors rather than
++        widening them, so it cannot manufacture a success a skill would not
++        otherwise have had.
++        """
++        try:
++            loc = self.page.locator(selector)
++            n = await loc.count()
++        except Exception as exc:
++            return {"error": f"Bad selector {selector}: {exc}"}
++        if n == 0:
++            return {"locator": None}
++
++        vw = self.viewport_width * self.viewport_height
++        best = None
++        best_area = None
++        best_desc = ""
++        for i in range(min(n, 40)):
++            el = loc.nth(i)
++            try:
++                if not await el.is_visible():
++                    continue
++                box = await el.bounding_box()
++            except Exception:
++                continue
++            if not box:
++                continue
++            area = box["width"] * box["height"]
++            if area <= 0:
++                continue
++            if best_area is None or area < best_area:
++                best, best_area = el, area
++                try:
++                    tag = await el.evaluate("e => e.tagName.toLowerCase()")
++                    txt = (await el.inner_text())[:40].replace("\n", " ")
++                except Exception:
++                    tag, txt = "?", ""
++                best_desc = f"{tag} '{txt.strip()}' ({int(box['width'])}x{int(box['height'])})"
++
++        if best is None:
++            return {"locator": None}
++        if best_area > 0.5 * vw:
++            return {
++                "error": (
++                    f"Selector {selector} matches only a page-sized region "
++                    f"({best_desc}), not a control. Name the control itself, "
++                    f"for example button:has-text(\"...\")."
++                )
++            }
++        return {"locator": best, "describe": best_desc}
++
+     async def _click_playwright(self, params: Dict) -> Dict:
+         
+         selector = params.get("selector")
+@@ -358,10 +425,20 @@
+                 if await self._selector_is_filtered(selector):
+                     raise Exception(f"Selector matches filtered element: {selector}")
+ 
+-                
+-                await self.page.click(selector, button=button, click_count=click_count, timeout=10000)
+-                logger.info(f"✓ Clicked using selector: {selector}")
+-                return {"success": True, "selector": selector, "method": "playwright"}
++
++                resolved = await self._resolve_click_target(selector)
++                if resolved.get("error"):
++                    raise Exception(resolved["error"])
++                target = resolved.get("locator")
++                if target is not None:
++                    await target.click(button=button, click_count=click_count,
++                                       timeout=self.selector_timeout_ms)
++                else:
++                    await self.page.click(selector, button=button, click_count=click_count,
++                                          timeout=self.selector_timeout_ms)
++                logger.info(f"✓ Clicked using selector: {selector} -> {resolved.get('describe','')}")
++                return {"success": True, "selector": selector, "method": "playwright",
++                        "clicked": resolved.get("describe", "")}
+             except Exception as selector_error:
+                 logger.warning(f"Selector click failed: {selector_error}")
+                 
+@@ -431,7 +508,7 @@
+             return {"success": False, "error": "Text is required"}
+         
+         if selector:
+-            await self.page.wait_for_selector(selector, state="visible", timeout=10000)
++            await self.page.wait_for_selector(selector, state="visible", timeout=self.selector_timeout_ms)
+             await self.page.click(selector)
+             await asyncio.sleep(0.1)
+             await self.page.type(selector, text, delay=delay)
+@@ -471,7 +548,7 @@
+             return {"success": False, "error": "Selector and text are required"}
+         
+         try:
+-            await self.page.wait_for_selector(selector, state="visible", timeout=10000)
++            await self.page.wait_for_selector(selector, state="visible", timeout=self.selector_timeout_ms)
+             
+             is_readonly = await self.page.eval_on_selector(
+                 selector, "el => el.hasAttribute('readonly') || el.readOnly"
+@@ -1256,18 +1333,88 @@
+         
+         return "\n".join(lines)
+         
++    async def get_interactive_elements(self, limit: int = 60) -> List[Dict[str, Any]]:
++        """A compact inventory of the visible controls on the page.
++
++        The released agent gathers the DOM and writes it to disk but never
++        puts it in the prompt, while its system prompt tells the model that
++        selectors are available. The StressWeb paper says the agent is given
++        the page HTML at each step, so that channel is meant to exist. With
++        only screenshots the model has to guess at wording, and it guesses
++        badly: it asked for "New Workspace" on a site whose button reads
++        "Create Workspace", for a user menu that does not exist, and so on.
++
++        We send this inventory rather than raw HTML: the page is ~450KB of
++        HTML but only a few dozen controls, so this is both far cheaper and
++        easier to act on.
++        """
++        try:
++            return await self.page.evaluate(
++                """(limit) => {
++                  const SEL = 'button, a, input, textarea, select, [role="button"], [role="link"], [role="tab"]';
++                  const out = [];
++                  for (const el of document.querySelectorAll(SEL)) {
++                    const r = el.getBoundingClientRect();
++                    if (r.width < 2 || r.height < 2) continue;
++                    if (r.bottom < 0 || r.top > window.innerHeight * 3) continue;
++                    const st = window.getComputedStyle(el);
++                    if (st.display === 'none' || st.visibility === 'hidden') continue;
++                    const aria = el.getAttribute('aria-label') || '';
++                    const title = el.getAttribute('title') || '';
++                    const text = (el.innerText || '').replace(/\\s+/g, ' ').trim();
++                    const label = (aria || title || text || el.value ||
++                                   el.getAttribute('placeholder') || '')
++                                  .replace(/\\s+/g, ' ').trim().slice(0, 48);
++                    const tag = el.tagName.toLowerCase();
++                    const q = s => s.replace(/"/g, '\\\\"');
++                    // a selector that actually resolves. Icon-only controls
++                    // carry their label in title/aria-label, and :has-text()
++                    // reads text content only, so it would never match them.
++                    let sel;
++                    if (el.id) sel = '#' + el.id;
++                    else if (aria) sel = tag + '[aria-label="' + q(aria) + '"]';
++                    else if (title) sel = tag + '[title="' + q(title) + '"]';
++                    else if (text) sel = tag + ':has-text("' + q(text.slice(0, 40)) + '")';
++                    else if (el.getAttribute('placeholder'))
++                      sel = tag + '[placeholder="' + q(el.getAttribute('placeholder')) + '"]';
++                    else if (el.getAttribute('name'))
++                      sel = tag + '[name="' + q(el.getAttribute('name')) + '"]';
++                    else continue;
++                    out.push({
++                      tag,
++                      label,
++                      sel,
++                      type: el.getAttribute('type') || '',
++                      id: el.id || '',
++                      x: Math.round(r.left + r.width / 2),
++                      y: Math.round(r.top + r.height / 2),
++                      onscreen: r.top >= 0 && r.bottom <= window.innerHeight
++                    });
++                    if (out.length >= limit) break;
++                  }
++                  return out;
++                }""",
++                limit,
++            )
++        except Exception as exc:  # noqa: BLE001
++            logger.warning(f"Could not list interactive elements: {exc}")
++            return []
++
+     async def get_observation(
+         self,
+         include_screenshot: bool = True,
+         include_dom: bool = False,
+         dom_format: str = "full"
+     ) -> Dict[str, Any]:
+-        
++
+         observation = {
+             "page_info": await self.get_page_info(),
+             "timestamp": time.time()
+         }
+ 
++        if include_dom:
++            observation["elements"] = await self.get_interactive_elements()
++
+         if include_screenshot:
+             observation["screenshot"] = await self.get_screenshot()
+ 

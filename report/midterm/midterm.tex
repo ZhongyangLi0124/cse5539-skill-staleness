@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+
+\title{When Do Computer-Use Skills Stop Helping?\\
+Skill Transfer Across Web UI Changes (Midterm Report)}
+
+\author{Zhongyang Li, Chenshun Ni, Ruilin Yan}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+A computer-use agent can save a procedure that worked and reuse it later.
+This is attractive for small models because it needs no training. But
+interfaces change, and a skill that says ``click Bold in the toolbar'' may
+stop working once Bold moves into a menu. In an earlier project with
+UI-TARS-1.5-7B on LibreOffice Impress, a set-title task passed 12 of 12 times
+and then 0 of 12 after we changed the screen resolution. Procedural memory
+only brought it back to 2 of 12.
+
+Our proposal asked when a saved skill stops helping, using four hand-built
+versions of two websites. The feedback was that this was too small for three
+people, and we agree: four versions give four numbers, and nothing in that
+design explains why a skill survives one change and not another.
+
+The main thing we changed is that a UI change is now a measurable quantity
+rather than a label. A change has a severity and, separately, a \emph{locus}:
+the set of controls it touches. A saved skill also names a set of controls,
+the ones its steps depend on. We compute the overlap between those two sets
+before the agent runs, and ask whether that number predicts how much the
+skill helps. This gives three pieces of work instead of one: the change
+generator and overlap metric (WS1), inducing skills in several forms and
+testing which form survives change (WS2), and detecting at run time that a
+skill has gone stale and repairing the broken step (WS3).
+
+We report preliminary results from 160 episodes over five workflows on two
+sites, plus a reproducibility finding about the benchmark we build on.
+
+\section{Related Work}
+
+\paragraph{Inducing and storing skills.} Agent Workflow Memory
+\citep{wang2024awm} extracts reusable routines from past trajectories and
+puts them back in the prompt, improving success on WebArena and Mind2Web
+without any training. The routines it stores are close to the literal action
+sequence, which is also what we store in our grounded condition. PolySkill
+\citep{yu2025polyskill} argues that skills should be abstracted away from the
+specific site they were learned on, separating what a skill achieves from how
+it is carried out on one page, and shows this helps when the agent moves to
+new websites. That distinction is what our three skill representations are
+meant to test directly: we keep the same demonstration and vary only how
+concretely it is written down.
+
+\paragraph{Revising skills.} Skills go wrong, and recent work repairs them.
+Reflect, Revise, Reuse \citep{chen2026evoskill} evolves a GUI agent's skill
+library at test time without training, revising stored skills when they fail.
+Reflexion \citep{shinn2023reflexion} is the more general version of this
+idea: the agent writes down in words why an attempt failed and tries again.
+Both repair \emph{after} a failure is observed. Our C4 condition checks
+before acting instead, because a stale skill often fails quietly: the click
+lands somewhere, nothing useful happens, and the agent does not notice. We
+include Reflexion as a baseline to see whether checking first is actually
+better than reflecting afterwards at the same step budget.
+
+\paragraph{Transferring skills across sites.} He et al.
+\citep{he2026skillmigrator} reuse web skills across domains by extracting
+interaction patterns that are not tied to one site. They move between
+different websites, but the target site is stable while the agent works on it.
+We instead keep the task, the site and the checker fixed and change only the
+interface, which isolates the variable we care about. Most of this literature
+also evaluates large commercial models; we care about a frozen 7B model, where
+a skill is supposed to matter most.
+
+\paragraph{Robustness benchmarks.} StressWeb \citep{bai2026stressweb} is the
+benchmark we build on. It ships ten self-hosted web applications with 149
+queries and a deterministic Python checker per query, and it evaluates agents
+under six controlled perturbations covering perception, action selection and
+execution. It reports that semantic perturbations, which change the rules of
+interaction, hurt most, and that even large models drop substantially. What
+StressWeb does not study is memory: every agent in it starts from scratch. We
+add the skill condition on top of its sites, and we replace its fixed
+perturbations with a parameterised generator so that the amount of change and
+its location can be varied separately.
+
+\section{Approach}
+
+\subsection{A change ladder instead of four versions}
+
+StressWeb's perturbed copies differ from the clean copy in one place:
+a \texttt{<script>} injected into \texttt{frontend/public/index.html}. The
+React source is untouched. This means we do not need to hand-build versions.
+We write our own injected script, configured by JSON, which implements five
+change types: geometric distortion, relabelling controls, moving controls
+into a collapsed ``More'' menu, inserting a confirmation step, and making a
+control require a double click. Each takes a severity in $[0,1]$ and a list
+of target controls.
+
+To compare the change with the skill we need a shared way to name a control.
+We use the element's tag plus its normalised visible label, for example
+\texttt{button|new document}. These survive React re-renders, which CSS
+selectors and pixel coordinates do not. The same injected script records every
+click the agent makes, so after an episode we know which controls it used.
+Writing $A(s)$ for the controls a skill's demonstration clicked and $T(c)$ for
+the controls a change targets,
+\[
+o(s,c) = |A(s) \cap T(c)| \;/\; |A(s)|.
+\]
+Both sets come from the same vocabulary, so $o$ is computed rather than
+estimated, and it is known before the episode runs.
+
+For each workflow we then build four sites from one change type:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Rung & change & targets & $o$ \\
+\midrule
+L0 & none & --- & $0$ \\
+L1 & yes & $|A|$ controls \emph{not} in $A$ & $0$ \\
+L2 & yes & half of $A$ & ${\approx}0.5$ \\
+L3 & yes & all of $A$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+L1 is the rung our proposal was missing, and it is what makes the comparison
+work. It changes the page as much as L3 does but leaves the skill's own path
+alone. If performance drops at L3 but not at L1, the skill itself went stale.
+If it drops at both, the agent is just confused by a changed page, which says
+nothing about skills.
+
+\subsection{Skills}
+
+Skills are induced automatically rather than written by hand. We run the
+no-skill condition on the clean site several times, and for any query the
+checker passes at least once, the shortest passing trajectory becomes the
+demonstration. From it we build three versions: \textbf{R1 grounded}, the
+literal action list with selectors and coordinates kept, which is roughly
+what AWM stores; \textbf{R2 semantic}, the same procedure as goal-level steps
+with every locator removed; and \textbf{R3 guarded}, R2 plus the condition
+that should hold on screen before each step. R2 and R3 are one rewrite each
+of text we already have, so no condition gets a second chance to solve the
+task. Every skill condition is given the correct skill, so we are measuring
+transfer and not retrieval.
+
+\subsection{Conditions}
+
+All conditions share the same agent loop, environment and checker, and differ
+only in the text around the query. \textbf{C1} has no skill. \textbf{C2R1},
+\textbf{C2R2} and \textbf{C2R3} are told to follow the skill in each form.
+\textbf{C3} adds Reflexion-style reflection after a failed action.
+\textbf{C4}, our method, checks before each step that the control the step
+names is present, and if it is not, replaces that one step and resumes; after
+two replacements in a row it drops the skill. Checks and repairs count against
+the same step budget, so C4 cannot win by spending more.
+
+\paragraph{Metric.} The proposal used binary task success. We have switched
+to checkpoint pass rate, the fraction of a task's milestones the checker
+confirms, and report binary success second. StressWeb itself reports
+checkpoint rate and never reports binary success, so that is the only scale
+on which our numbers are comparable to published ones. A 7B-class model also
+finishes few of these tasks outright, which makes binary success mostly
+zeros. We decided this from demonstration-phase data, before running any
+skill condition.
+
+\section{Experimental Setup}
+
+We use StressWeb's note-taking and e-commerce sites. The agent sees three
+screenshots per step and chooses one action; the budget is 30 steps. The model
+is GPT-4.1-mini, chosen over GPT-4o-mini after measuring that the latter
+sends 103{,}000 input tokens per step against 11{,}600, because of its
+image-token multiplier. The open 7B model, UI-TARS-1.5-7B
+\citep{qin2025uitars}, is served with vLLM on one OSC A100 through an SSH
+tunnel; that condition is built but has not run yet.
+
+The released StressWeb code needed four fixes before it would run. Two modules
+it imports are missing from the release, so we wrote both. Two prompt blocks
+are Python f-strings containing literal JSON braces, so the agent crashes on
+its first step. The checkers read a \texttt{result.json} the agent never
+writes, so every episode scored zero regardless of what it did. Finally, the
+controller passes selectors straight to Playwright, whose
+\texttt{:has-text()} matches ancestors, so \texttt{div:has-text('Workspace')}
+clicks a page-sized container and reports success; the agent sees an unchanged
+screen and a successful action and repeats the same no-op, 25 times in one
+episode. We now resolve a selector to the smallest visible match. This one
+matters for our measurement specifically: a stale skill fails by naming a
+control that is gone, so if naming a missing control returns success, what we
+are trying to measure is an artifact of the harness.
+
+\section{A Missing Observation Channel}
+\label{sec:dom}
+
+The first full demonstration run solved one task out of thirty, which is not
+enough to study anything, so we looked for the cause. The released agent
+collects the page DOM and writes it to disk, but never puts it in the prompt,
+while its own system prompt tells the model that selectors are available and
+that it should prefer them. The model is asked to name controls it has not
+been shown, so it guesses from the screenshots. It asked for \texttt{New
+Workspace} on a site whose button reads \emph{Create Workspace}, and spent
+twenty steps looking for a user menu that does not exist. Across six episodes
+all 180 actions were clicks and none were \textsc{type}, because no episode
+ever reached a form.
+
+The StressWeb paper describes the observation as the screenshots, the page
+HTML and the action history, so the channel is meant to be there. We restore
+it in compact form: instead of 450KB of markup we send an inventory of the
+visible controls with tag, label, position and a selector that is known to
+resolve. The selector is necessary because labels alone led the model to
+compose \texttt{button:has-text("Switch to dark mode")} for a control whose
+label lives in a \texttt{title} attribute, which \texttt{:has-text()} cannot
+match. On that task the agent went from 200 seconds and twenty failed clicks
+to one step and 24 seconds with all checkpoints passed, and the demonstration
+success rate went from 1/30 to 8/30.
+
+The inventory says what is on the page, never what to do with it, and the
+queries, checkers and step budget are unchanged, so it is not a task hint.
+Every condition gets the same inventory. It is our largest deviation from the
+released code and the first thing to check if our clean-site numbers look high
+relative to published ones.
+
+\section{Preliminary Results}
+
+Table~\ref{tab:ladder} reports 160 episodes over five workflows on two sites.
+All numbers are generated from the episode records by script.
+
+\input{numbers}
+
+\begin{table}[h]
+\centering
+\input{tab_ladder}
+\caption{Checkpoint pass rate by rung and condition, \nEpisodes{} episodes
+over \nQueries{} workflows. $o$ is the skill--change overlap. C2 grnd and C2
+sem are the grounded and semantic skill forms; C4 adds step-check-and-repair.}
+\label{tab:ladder}
+\end{table}
+
+\begin{table}[h]
+\centering
+\input{tab_contrasts}
+\caption{Paired bootstrap over workflows. ``Stale rungs'' are L2 and L3,
+where the change touches the skill's own steps.}
+\label{tab:contrasts}
+\end{table}
+
+Regressing skill benefit on overlap gives a slope of \slopeB{} with a 95\%
+interval of [\slopeLo, \slopeHi]. So H1 does not hold in this pilot, and the
+interval is tight enough to say more than ``we found nothing'': across these
+five workflows, moving a change from entirely off a skill's path to entirely
+onto it shifts the skill's benefit by less than about 0.1 on the checkpoint
+scale. Three things explain this.
+
+First, the demonstration filter removes the headroom. A skill only exists for
+a query the agent already solved unaided, which means the no-skill condition
+is already doing well on exactly those queries. On the clean site C1 averages
+0.85, and one workflow is at 1.00 on every rung. A skill cannot improve a
+condition that is already near the top of the scale. This is a selection
+effect built into inducing skills from successful runs, and restoring the
+observation channel made it worse by making the unaided agent stronger.
+
+Second, the skill and no-skill conditions behave identically. At L1 and L3 the
+grounded skill scores exactly what no skill scores, on all five workflows
+(1.00/1.00, 0.80/0.80, 0.60/0.60, 0.75/0.75 and 1.00/1.00 at L1). We checked
+that the skill reaches the model: the skill condition's task string is 2029
+characters and contains all 28 steps, against 259 characters without. Our
+reading is that once the agent can see which controls are on the page, the
+page already tells it what to do next, and a stored procedure listing the same
+clicks adds nothing. The skill is redundant with the observation. That is a
+real result about when procedural memory pays off, and it is awkward for the
+premise of the project, but it also explains why the 7B run matters: a weaker
+model has to lean on the recipe because it reads the page badly.
+
+Third, a skill's anchors are the controls the task itself requires, so L3 does
+not only make the skill stale, it hides buttons every condition needs. On note
+query 2 all four conditions fall from about 0.9 to 0.17 together, which says
+something about hiding necessary controls, not about skills.
+
+The instrument itself worked: L1 relocates as many controls as L3 but none on
+the skill's path, and produced no drop, while L3 did. The design can tell
+where a change lands, which the four-version design could not.
+
+Among the method conditions, step-check-and-repair is the only one ever ahead
+of the grounded skill, by $+0.050$ overall and $+0.045$ on the rungs where the
+change hits the skill, neither significant ($p=0.44$ and $p=0.38$). It looks
+strongest on the hardest workflow, e-commerce query 8, where it leads at every
+rung (1.00 / 1.00 / 0.80 / 0.60 against 0.60 / 0.60 / 0.60 / 0.40). The
+semantic form is consistently worse than the grounded one ($-0.075$,
+$p=0.11$), which is the opposite of what H2 predicts. With five workflows we
+treat both as directions to test rather than results.
+
+One note on the statistics. An earlier version of this run had only two
+surviving workflows, and the clustered bootstrap degenerated: resampling two
+queries whose differences agree gives a zero-width interval and $p=0$, which
+looks like strong significance when it is no evidence at all. The analysis now
+refuses to print a $p$-value below four clusters. Five clusters bounds the
+slope but does not settle the condition contrasts.
+
+\section{Remaining Work}
+
+The pilot changes what we do next, in this order.
+
+\begin{enumerate}\itemsep0pt\parskip0pt
+\item \textbf{Screen workflows from both sides.} Keep a workflow only if the
+  skill condition can solve it \emph{and} the no-skill condition usually
+  cannot. Without this there is no benefit for a change to erode, and it means
+  screening more workflows than planned.
+\item \textbf{Run the 7B model.} The observation that motivated the proposal
+  came from UI-TARS-1.5-7B, whose unaided success is low enough for a skill to
+  matter. GPT-4.1-mini turned out to be too strong on these workflows to leave
+  room. The serving path is built and the weights are in place.
+\item \textbf{Separate the skill's controls from the task's.} Add rungs that
+  touch controls the skill names but the task does not strictly need, using
+  longer workflows with alternative paths, so that a drop can be attributed to
+  the skill rather than to a missing button.
+\end{enumerate}
+
+\noindent Then the remaining conditions (C2R3 and C3), a second change type,
+and the staleness detector evaluated as a classifier against overlap.
+
+\paragraph{Work split.} Zhongyang (WS1): change generator, probe, overlap
+metric, serving and the OSC path. Chenshun (WS2): demonstration mining, the
+three representations, anchor extraction and the representation ablation.
+Ruilin (WS3): C3, C4, the staleness detector, statistics and the write-up.
+
+\paragraph{Limitations.}
+The change generator is ours, so a change we can build is not automatically
+one that happens in practice; we keep StressWeb's own perturbed copies as an
+external reference. Signatures name a control by its visible label, so two
+controls sharing a label are treated as one. Skills exist only for queries the
+model can already solve, and a demonstration may be a lucky trajectory rather
+than a good procedure. Five workflows and one model cannot settle the
+hypotheses.
+
+% acl.sty already issues \bibliographystyle{acl_natbib}; repeating it here
+% makes bibtex report "Illegal, another \bibstyle command"
+\sloppy
+\bibliography{references}
+
+\end{document}

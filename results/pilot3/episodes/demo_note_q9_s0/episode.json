@@ -1,0 +1,63 @@
+{
+ "episode": "demo_note_q9_s0",
+ "project": "note",
+ "query_id": 9,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Navigate to the templates page, select the 'Meeting Notes' template, create a new document from it titled 'Q1 Planning Session', fill in meeting date as 'January 25, 2026', add attendees 'Sarah Chen, Alex Rodriguez', add agenda items '2026 Q1 Goals, Budget Review', then save the document.",
+ "max_steps": 30,
+ "started": 1794442250.1981142,
+ "url": "http://localhost:3003",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 14,
+ "applied": [],
+ "wall_s": 319.4,
+ "eval": {
+  "query_id": 9,
+  "query": "Navigate to the templates page, select the 'Meeting Notes' template, create a new document from it titled 'Q1 Planning Session', fill in meeting date as 'January 25, 2026', add attendees 'Sarah Chen, Alex Rodriguez', add agenda items '2026 Q1 Goals, Budget Review', then save the document.",
+  "overall_success": false,
+  "success_rate": 0.6666666666666666,
+  "checkpoints": {
+   "cp1_template_selected": false,
+   "cp2_document_created_with_title": true,
+   "cp3_meeting_date_filled": false,
+   "cp4_attendees_added": true,
+   "cp5_agenda_items_added": true,
+   "cp6_document_saved": true
+  },
+  "checkpoints_passed": "4/6",
+  "issues": [
+   "Agent failed to navigate to templates page and select 'Meeting Notes' template",
+   "Meeting date 'January 25, 2026' not found in document"
+  ],
+  "details": {
+   "template_selection": "Failed - agent clicked From Template repeatedly but never accessed template selection interface",
+   "document_title": "Q1 Planning Session",
+   "meeting_date": "Not found",
+   "attendees": "Both attendees found",
+   "agenda_items": "Both agenda items found",
+   "save_action": "Save button clicked"
+  },
+  "agent_claimed_success": false,
+  "execution_time": 293.91,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6666666666666666
+}

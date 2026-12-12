@@ -1,0 +1,63 @@
+{
+ "episode": "demo_note_q8_s1",
+ "project": "note",
+ "query_id": 8,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 1,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Create and save a document titled 'shared', then create a shareable can edit link with 30-day expiration.",
+ "max_steps": 30,
+ "started": 1794442249.8879502,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 29,
+ "applied": [],
+ "wall_s": 159.0,
+ "eval": {
+  "query_id": 8,
+  "query": "Create and save a document titled 'shared', then create a shareable can edit link with 30-day expiration.",
+  "overall_success": false,
+  "success_rate": 0.8333333333333334,
+  "checkpoints": {
+   "cp1_document_created": true,
+   "cp2_document_titled_shared": false,
+   "cp3_document_saved": true,
+   "cp4_shareable_link_created": true,
+   "cp5_link_has_edit_permission": true,
+   "cp6_link_has_30day_expiration": true
+  },
+  "checkpoints_passed": "5/6",
+  "issues": [
+   "Document title is not 'shared' (found: None)"
+  ],
+  "details": {
+   "document_created": true,
+   "document_title": null,
+   "save_clicked": true,
+   "share_action_attempted": true,
+   "share_link_in_html": true,
+   "edit_permission": true,
+   "30day_expiration": true
+  },
+  "agent_claimed_success": false,
+  "execution_time": 133.12,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.8333333333333334
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+stressweb/websites/
+report/*.aux
+report/*.log
+report/*.out
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz

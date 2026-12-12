@@ -1,0 +1,672 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{multirow}
+\usepackage{fontawesome5}
+
+\title{When Do Computer-Use Skills Stop Helping?\\
+Skill Transfer Across Web UI Changes}
+
+\author{Zhongyang Li \quad Chenshun Ni \quad Ruilin Yan \\
+  The Ohio State University}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Web agents can save the steps of a task they once solved and follow them
+again later. But websites change, and a saved step like ``click Heading 1''
+breaks when that button moves. We ask when a saved skill stops helping after a
+UI change. On top of StressWeb we build a change generator that moves chosen
+controls into a ``More'' menu, and we describe each change by its overlap: the
+share of the skill's controls that it moves. A control rung moves just as many
+controls but none that the skill uses. With GPT-4.1-mini the skill made no
+difference, since the model already solved the tasks without it. With
+UI-TARS-1.5-7B the skill helped on two of five workflows. The help did not
+shrink as overlap grew; it stayed at full size and then went to zero.
+Moving other controls cost nothing, and a check-before-each-step repair
+instruction did not help at all. The pooled slope over overlap was not
+significant. To explain this we went through all 252 trajectories and also
+scored a do-nothing agent. Two things came out. First, the checkers give
+0.17--0.67 of the score for free; after removing those checkpoints, the 7B
+agent without a skill made no real progress in any of its 84 runs. Second,
+the agent mostly writes selectors that do not exist and repeats them until it
+runs out of steps, and the skill helps only because the agent copies a few of
+its selectors exactly. So what decides the gain is whether the change hits
+the controls the agent actually reaches, not the overall overlap. This explains
+the cliff, the workflows with no gain, and why repair could not work.
+All code and run records are at this link:
+\href{https://github.com/ZhongyangLi0124/cse5539-skill-staleness}{\faGithub}.
+\end{abstract}
+
+\section{Introduction}
+
+A computer-use agent uses a website the way a person does, by clicking and
+typing. One cheap way to make such an agent better is to let it remember. When
+it finishes a task, its steps are saved as a \emph{skill}, and next time the
+skill is put into the prompt. Agent Workflow Memory~\citep{wang2024awm}
+showed that this helps on WebArena~\citep{zhou2024webarena} and
+Mind2Web~\citep{deng2023mind2web} without any training, and many later
+systems store skills in some form.
+
+The problem is that websites change all the time. A skill that says ``click
+Bold in the toolbar'' is wrong once Bold moves into a menu. We hit this in an
+earlier project with UI-TARS-1.5-7B~\citep{qin2025uitars} on LibreOffice
+Impress: a set-title task passed 12 out of 12 times, then 0 out of 12 after we
+only changed the screen resolution, and saved memory got back just 2. Papers
+on skills usually test them on pages that do not change, while robustness
+benchmarks like StressWeb~\citep{bai2026stressweb} change the page but give
+the agent no memory. So a saved skill on a page that changes is mostly
+untested.
+
+Our question is \textbf{when does a saved skill stop helping after the website
+changes?} We split it into three hypotheses.
+\textbf{H1:} the skill helps less when the change moves more of the controls
+the skill uses.
+\textbf{H2:} a change that does not touch those controls does not hurt, so
+where the change lands matters more than how big it is.
+\textbf{H3:} a simple run-time fix, checking each step before doing it and
+replacing the step if its control is gone, keeps the skill useful.
+
+To test this we need a number for how much a change hits a skill. We name
+every control by its tag and visible label, record which controls the skill's
+demonstration clicked, and define the \emph{overlap} as the share of those
+controls that the change moves. It is known before the agent runs. For each
+workflow we build four sites: no change (L0), a change that only moves
+controls the skill does not use (L1), one that moves part of the skill's
+controls (L2), and one that moves all of them (L3). L1 is the control
+condition. It changes the page about as much as L3, so a drop at L3 but not
+at L1 can be blamed on the skill's own steps.
+
+We ran two studies. In the first, GPT-4.1-mini scored about 0.85 without any
+skill and the skill changed nothing. In the second we used UI-TARS-1.5-7B,
+an open 7B model that is much weaker on these sites. The headline results:
+
+\begin{itemize}\itemsep1pt\parskip0pt
+\item The skill helped on 2 of 5 workflows. Where it helped, the gain was flat
+until the change reached a control the agent used, then it was gone. There
+was no gradual decay.
+\item L1 never hurt, on either site, so H2 holds.
+\item The pooled slope of gain over overlap was negative but not reliable, so
+H1 is only supported in direction.
+\item The repair instruction scored the same as the plain skill
+($\Delta=-0.001$), so H3 fails.
+\end{itemize}
+
+Since two of three hypotheses did not work out as planned, most of this
+report tries to explain why. We found two things by reading trajectories and
+checker code. (1) The StressWeb checkers give a large part of the score for
+free: a do-nothing agent that never leaves the start page scores between 0.17
+and 0.67. Once we remove these checkpoints, UI-TARS without a skill scores
+exactly zero in all 84 runs, and the skill's gain on the two helped workflows
+is +0.40 and +1.00 instead of +0.17 and +0.33. (2) The 7B agent nearly always
+writes a selector that matches nothing and then repeats it for the rest of the
+episode. With a skill it copies the first one or two selectors exactly and
+gets that much further. So the skill works as a source of working selectors,
+and its value depends on whether the change hits the few controls the agent
+actually reaches. A post-hoc \emph{reached overlap} built on this separates
+every helped case from every hurt case in our data, and it also explains why
+repair could not work: repairing a step needs exactly the ability this model
+does not have.
+
+\section{Related Work}
+
+\paragraph{Saving and reusing skills.} Agent Workflow
+Memory~\citep{wang2024awm} pulls routines out of past trajectories and puts
+them back in the prompt. Synapse~\citep{zheng2024synapse} retrieves whole
+past trajectories as exemplars, and Voyager~\citep{wang2023voyager} keeps a
+growing library of code skills. PolySkill~\citep{yu2025polyskill} argues that a
+skill should keep what it achieves apart from how one particular site does
+it, and shows that this transfers better to new sites. The skill we store is
+close to AWM's: the literal action list of one successful run.
+
+\paragraph{Repairing skills.} Reflexion~\citep{shinn2023reflexion} has the
+agent say in words why it failed and then try again. Reflect, Revise,
+Reuse~\citep{chen2026evoskill} edits a GUI agent's skill library at test time
+without training. Both fix things \emph{after} a failure shows up. Our repair
+condition checks \emph{before} every step instead, because a stale step can
+fail quietly.
+
+\paragraph{Transfer and robustness.} \citet{he2026skillmigrator} reuse web
+skills across different websites, but the target site stays the same while
+the agent works on it. StressWeb~\citep{bai2026stressweb} has ten self-hosted
+web apps with a checker per task and tests agents under fixed perturbations;
+it finds that perturbations that change how interaction works hurt the most.
+Every agent there starts from scratch. We keep its sites and checkers, add the
+skill, and replace the fixed perturbations with a generator where the size
+and the location of a change are set separately.
+
+\section{Method}
+
+\subsection{Changes and overlap}
+
+A StressWeb site is a React app with a backend. Its perturbed copies differ
+from the clean one only by a script injected into the page, so we can make our
+own copies the same way. Our injected script reads a small JSON config. It
+has five change types (distorting the layout, renaming controls, moving
+controls into a collapsed ``More'' menu, adding a confirm step, and needing a
+double click), each with a severity and a list of target controls. All runs in
+this report use the \emph{relocate} type, which moves the targets into a
+``More'' menu. It is a common kind of redesign and it breaks a saved step in
+an obvious way.
+
+To compare a change with a skill, both have to name controls the same way. We
+use the tag plus the normalized visible label, e.g. \texttt{button|new note}.
+Unlike CSS selectors or pixel positions, these names survive React
+re-renders. The same script logs every click with the name of the control it
+hit. Let $A(s)$ be the controls the skill's demonstration clicked (we call
+them anchors) and $T(c)$ the controls change $c$ moves. Then
+\[
+o(s,c) = \frac{|A(s) \cap T(c)|}{|A(s)|}.
+\]
+Both sets use the same names, so $o$ is computed exactly, before the run.
+
+\subsection{The change ladder}
+
+For each workflow we build the four sites in Table~\ref{tab:ladder}. L1 moves
+controls that sit on the same pages but are not anchors, at least as many as
+L3 moves. If the skill's gain drops at L3 and not at L1, the reason is that the
+skill's own steps went stale, not that the page just looks different.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rung & What moves into ``More'' & $o$ \\
+\midrule
+L0 & nothing & 0 \\
+L1 & controls the skill does \emph{not} use & 0 \\
+L2 & part of the skill's controls & 0.33--0.5 \\
+L3 & all of the skill's controls & 1 \\
+\bottomrule
+\end{tabular}
+\caption{The four sites built for each workflow. The L2 share depends on how
+many anchors a workflow has.}
+\label{tab:ladder}
+\end{table}
+
+\subsection{Skills}
+
+Skills are made automatically. We run the agent without a skill on the clean
+site a few times. For each task that the checker passes at least once, the
+shortest passing run is the demonstration, and its action list, with the exact
+selectors, is the skill (an example is in Appendix~\ref{app:prompt}). In the
+midterm study we also tried a ``semantic'' version with every locator removed.
+It did a bit worse than the literal one ($-0.075$, $p=0.11$), so the final study
+uses only the literal version. Each skill condition gets the right skill for
+its task, so we measure transfer, not retrieval.
+
+\subsection{Conditions}
+
+All conditions share the agent loop, site and checker, and only differ in the
+text added after the task. \textbf{No skill} gets just the task. \textbf{Saved
+skill} gets the task, the skill, and ``Follow the saved skill.''
+\textbf{Skill + repair} is told to check before each step that the control the
+step names is on screen, to replace that one step with another way of reaching
+its goal if the control is missing, and to drop the skill after two replaced
+steps in a row. All conditions have the same budget of 30 actions.
+
+\paragraph{Metric.} Each StressWeb checker tests 3--6 checkpoints of a task, and
+the checkpoint rate is the share that pass. This is what StressWeb reports,
+and a 7B agent almost never finishes a whole task, so binary success would be
+nearly all zeros. The \emph{gain} of a skill is its checkpoint rate minus that
+of no skill on the same site. In Section~\ref{sec:audit} we also report an
+\emph{audited} rate that leaves out checkpoints a do-nothing agent passes.
+
+\section{Experimental Setup}
+
+\paragraph{Sites and workflows.} We use StressWeb's notes and shop sites. Five
+workflows came through the demonstration step: notes q2 (make a document with
+a title, a heading and two paragraphs), notes q7 (a document with a bullet
+list), shop q1 (sign in and open the account page), and shop q6 and q8 (sign in,
+buy items, check out; q8 also writes reviews). The agent sees a screenshot, its
+action history, and a short list of visible controls with a selector for each.
+
+\paragraph{Models.} Study~1 used GPT-4.1-mini through the OpenAI API with four
+conditions (the three above and the semantic skill) and two runs per cell,
+160 episodes. Study~2 used UI-TARS-1.5-7B, served with vLLM on one A100 at the
+Ohio Supercomputer Center and reached through an SSH tunnel. It had the three
+conditions, six runs per cell on the notes site and three on the shop site,
+252 episodes in all, with no crashed runs. Decoding is greedy, so repeated runs
+only differ because of timing and server nondeterminism. The skills in Study~2
+are the same files as in Study~1, so they come from GPT-4.1-mini's successful
+runs. We could not make skills from UI-TARS's own runs, because without help it
+did not finish a single task.
+
+\paragraph{Statistics.} Within a cell we compare skill runs with no-skill runs
+using a permutation test. For the slope of gain on overlap we fit a line to the
+40 workflow-level points (5 workflows $\times$ 4 rungs $\times$ 2 skill
+conditions) and give two $p$-values: one from permuting the points, and one
+from resampling whole workflows, which is the more honest one with only five
+workflows. A small per-cell $p$ means a gain is reliable for that workflow, not
+that it generalizes.
+
+\subsection{Fixing the harness}
+\label{sec:harness}
+
+The released StressWeb code did not run as shipped. Two imported modules were
+missing, so we wrote them. Two prompt templates were Python f-strings with
+literal JSON braces in them, so the agent crashed at the first step. The
+checkers read a \texttt{result.json} the agent never writes, so every episode
+scored zero. Playwright's \texttt{:has-text()} also matches parent elements, so
+\texttt{div:has-text('Workspace')} clicked a page-sized container and reported
+success; we now resolve a selector to its smallest visible match. This matters
+for our question in particular, because a stale skill fails by naming a control
+that is gone, and the harness must not call that a success. Finally, the agent
+collects the page DOM but never shows it to the model, while its own prompt
+tells the model to use selectors. We added the short list of visible controls,
+which raised GPT-4.1-mini's demonstration success from 1/30 to 8/30. All
+conditions get the same list.
+
+\section{Results}
+
+\subsection{Study 1: GPT-4.1-mini sees no effect}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rung & $o$ & No skill & Skill & Semantic & Repair \\
+\midrule
+L0 & 0.00 & 0.85 & 0.82 & 0.82 & 0.90 \\
+L1 & 0.00 & 0.83 & 0.83 & 0.71 & 0.86 \\
+L2 & 0.44 & 0.86 & 0.84 & 0.71 & 0.87 \\
+L3 & 1.00 & 0.61 & 0.61 & 0.56 & 0.67 \\
+\bottomrule
+\end{tabular}
+\caption{Study 1, GPT-4.1-mini, checkpoint rate over five workflows (160
+episodes). The skill never beats no skill.}
+\label{tab:study1}
+\end{table}
+
+Table~\ref{tab:study1} has the first study. The skill's gain is about zero on
+every rung, and the slope of gain on overlap is $+0.013$ (95\% interval
+$[-0.093, 0.105]$). At L1 and L3 the skill scores exactly the same as no skill on
+all five workflows. L3 lowers every condition, no skill included, from about
+0.85 to 0.61. We come back to why in Section~\ref{sec:why-gpt}.
+
+\subsection{Study 2: UI-TARS-1.5-7B}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll|rrrr|rrrr@{}}
+\toprule
+ & & \multicolumn{4}{c|}{Raw checker score} & \multicolumn{4}{c}{Audited (free checkpoints removed)} \\
+Site & Rung & No skill & Skill & Repair & Gain ($p$) & No skill & Skill & Repair & Gain ($p$) \\
+\midrule
+\multirow{4}{*}{Notes} & L0 & 0.21 & 0.29 & 0.27 & +0.08 (.006) & 0.00 & 0.20 & 0.20 & +0.20 (.006) \\
+ & L1 & 0.21 & 0.29 & 0.29 & +0.08 (<.001) & 0.00 & 0.20 & 0.20 & +0.20 (.005) \\
+ & L2 & 0.19 & 0.29 & 0.29 & +0.10 (<.001) & 0.00 & 0.20 & 0.20 & +0.20 (.006) \\
+ & L3 & 0.19 & 0.21 & 0.21 & +0.02 (.44) & 0.00 & 0.00 & 0.00 & +0.00 (1.0) \\
+\midrule
+\multirow{4}{*}{Shop} & L0 & 0.29 & 0.40 & 0.40 & +0.11 (.54) & 0.00 & 0.33 & 0.33 & +0.33 (.13) \\
+ & L1 & 0.29 & 0.40 & 0.40 & +0.11 (.54) & 0.00 & 0.33 & 0.33 & +0.33 (.14) \\
+ & L2 & 0.29 & 0.29 & 0.29 & +0.00 (1.0) & 0.00 & 0.00 & 0.00 & +0.00 (1.0) \\
+ & L3 & 0.36 & 0.40 & 0.42 & +0.04 (.68) & 0.00 & 0.07 & 0.11 & +0.07 (.14) \\
+\bottomrule
+\end{tabular}
+\caption{Study 2, UI-TARS-1.5-7B, checkpoint rate by site and rung (252
+episodes). Gain is skill minus no skill; $p$ compares both skill conditions
+with no skill. The audited score drops checkpoints that a do-nothing agent
+passes (Section~\ref{sec:audit}).}
+\label{tab:study2}
+\end{table*}
+
+\paragraph{By site.} Table~\ref{tab:study2} has the main numbers, first as the
+checker reports them. On the notes site the skill adds 0.08--0.10 at L0, L1
+and L2, which is 40--50\% more than no skill, and this is reliable. At L3 the
+gain is gone. The no-skill line is flat across rungs, unlike in Study~1, where
+L3 hurt every condition. On the shop site the skill is ahead by 0.11 at L0 and
+L1 and not at L2, but with three runs per cell and three quite different
+workflows this is noisy. The right half of the table is the same data after
+our audit, which we explain in Section~\ref{sec:audit}; the pattern is the
+same but much sharper, and no skill is at zero everywhere.
+
+\paragraph{By workflow.} The site averages hide that the skill helped on only
+two workflows (Figure~\ref{fig:case}). On notes q2 it adds the same amount at
+L0, L1 and L2 and nothing at L3. On shop q1 the skill runs are the only full
+task successes in the whole study (all 12 skill runs at L0 and L1, $p\approx0.01$
+per rung), and at L2 and L3 the gain is zero. On the other three workflows the
+skill did not help even on the unchanged page, so it had nothing to lose. In
+both helped workflows the shape is a step, not a slope.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_case.pdf}
+\caption{The two workflows where the skill helped (audited score). The gain
+is flat until the change moves a control the agent actually reaches (L3 on
+notes q2, L2 on shop q1), then it is zero. Repair lies on top of the plain
+skill.}
+\label{fig:case}
+\end{figure}
+
+\paragraph{Pooled slope.} Over all 40 workflow-level points, the raw slope of
+gain on overlap is $-0.061$, $p=0.16$ when permuting points and $p=0.47$ when
+resampling workflows. With audited scores it is $-0.24$, $p=0.04$ and $0.27$.
+Earlier, with three runs per cell, the raw fit gave $p=0.09$; adding three more
+runs on the notes site made it a little \emph{less} significant. Comparing L0/L1
+with L3 workflow by workflow gives a drop of $+0.056$, $p=0.75$, because two
+workflows drop a lot and three do not move.
+
+\paragraph{Repair.} Over all 252 episodes, repair minus the plain skill is
+$-0.001$ ($p=0.99$; audited $+0.004$, $p=0.95$), and the largest gap between them
+in any single workflow cell is 0.07.
+
+\paragraph{So far.} H2 holds: L1 never cost anything. H1 only holds in
+direction, and H3 fails. The next section tries to explain these outcomes and
+the null result of Study~1.
+
+\section{Why the Results Look Like This}
+\label{sec:why}
+
+\subsection{Why GPT-4.1-mini showed nothing}
+\label{sec:why-gpt}
+
+Three things explain Study~1. First, there was no room to improve. A skill
+only exists for a task the model already solved without help, so no skill is
+strong on exactly those tasks (0.85 on the clean page, 1.00 on one workflow).
+Second, the skill told the model nothing new. Once the model could see a list
+of the controls on the page, a capable model could read off what to click, and
+a recipe listing the same clicks added nothing. We checked that the skill
+really reached the model: the prompt with the skill is about 2{,}000 characters
+and has all its steps. Third, at L3 the controls the skill needs are also the
+ones the \emph{task} needs, so hiding them slows down every condition, with or
+without the skill, which is why no skill dropped too. This is why we moved to
+a weaker model: by the same reasoning, the skill should only matter when the
+model cannot read the page well by itself.
+
+\subsection{The checkers give points for free}
+\label{sec:audit}
+
+While reading the trajectories we saw runs that got checkpoints without doing
+anything. For example, notes q2's ``heading added'' checkpoint looks for the
+string \texttt{Overview} anywhere in the final page, and the dashboard always
+shows a sample document whose preview contains ``\#\# Overview''. To measure
+this properly, we scored a do-nothing agent: for every workflow and rung we
+gave the checker only the start page and an empty trajectory.
+Table~\ref{tab:null} shows the result. Every workflow has free checkpoints,
+and the do-nothing agent averages 0.34, which is higher than UI-TARS without
+a skill on either site (0.21 and 0.29).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Workflow & Free checkpoint(s) & Score \\
+\midrule
+Notes q2 & heading added (``Overview'' on page) & 0.17 \\
+Notes q7 & document saved (``Auto-save: ON'') & 0.25 \\
+Shop q1 & signed in, on account page & 0.67 \\
+Shop q6 & mouse in cart, reached checkout & 0.40 \\
+Shop q8 & order found in history & 0.20 \\
+\bottomrule
+\end{tabular}
+\caption{What a do-nothing agent scores on the start page (same on all four
+rungs). These checkpoints match words that are already on the page.}
+\label{tab:null}
+\end{table}
+
+The audited score in Table~\ref{tab:study2} leaves these checkpoints out. Two
+things change. UI-TARS without a skill scores exactly 0 in all 84 runs, so
+all of its raw score was free. And the skill's gain on the helped workflows
+grows: on notes q2 it is $+0.40$ instead of $+0.17$, and on shop q1 it is
+$+1.00$ instead of $+0.33$. The direction of every result stays the same. The
+free checkpoints shrink real gains toward zero and add noise, which partly
+explains why the raw shop-site numbers looked weak. One more case is visible in
+Figure~\ref{fig:overlap}: shop q6 gets a small ``gain'' at L3. In those runs
+the agent opens a category page that lists the Smart Doorbell Camera, and the
+``doorbell in cart'' checkpoint matches the product name on that page. No run
+added anything to its cart.
+
+\subsection{What the skill actually does for a 7B agent}
+
+To see how UI-TARS uses the skill, we checked every action in the 252
+trajectories: did it run, and was it the same as the action before it
+(Table~\ref{tab:traj}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & No skill & Skill & Repair \\
+\midrule
+Actions that failed to run & 85\% & 91\% & 90\% \\
+Actions repeating the last one & 98\% & 85\% & 87\% \\
+Runs with a repeat streak $\geq$10 & 100\% & 77\% & 88\% \\
+Mean actions used (of 30) & 30.0 & 26.9 & 27.7 \\
+Runs that end with DONE & 0\% & 7\% & 7\% \\
+\bottomrule
+\end{tabular}
+\caption{Trajectory statistics, UI-TARS-1.5-7B, 84 runs per condition. On
+the notes site, 100\% of no-skill actions failed; the shop no-skill number is
+lower only because some runs click the search box 30 times, which ``works''.}
+\label{tab:traj}
+\end{table}
+
+Without a skill, the agent almost never gets anything done. A typical notes run
+starts with \texttt{CLICK button:has-text('Blank Note Start from scratch')}. That
+selector sticks the button's label and its description text together, so
+nothing matches, the click times out, and the next 29 actions are the same
+click. The model does not change its action after an error; it repeats it.
+
+With the skill, the first actions are copied character by character:
+\texttt{CLICK button:has-text('New Note')}, then
+\texttt{FILL input[placeholder='Untitled Document']}. Both work, the document
+gets created with the right title, and those are two real checkpoints. At step
+three the skill says \texttt{button[title='Heading 1']}, but the model writes
+\texttt{button:has-text('Heading 1')}, which matches nothing because the label
+is in a \texttt{title} attribute. It repeats that until the budget runs out.
+So the model does not follow the skill as a plan. It uses it as a list of
+selectors that work, and it gets exactly as far as it copies them correctly.
+
+Shop q1 shows the same thing from the other side. The model copies step~1
+(open the sign-in page), then shortens step~2's selector
+\texttt{input[placeholder='Email Address'], input[type='email']} to its first
+half, which matches nothing, and repeats it about eight times. Then it jumps to
+\texttt{input[name='email']}, which happens to appear later in the same skill
+because GPT-4.1-mini's demonstration retried the login. That selector works,
+the model signs in, and the run succeeds. The skill helped here partly by
+accident: it contained a second, working way to do the same step.
+
+\subsection{Why the drop is a cliff}
+
+If the skill helps by handing the agent its first few working selectors, the
+gain should depend on whether \emph{those} controls move, not on how many of
+the skill's controls move. A change that only moves controls the agent never
+reaches cannot hurt, and a change that moves the first one it needs should
+remove the whole gain at once.
+
+We test this with a post-hoc measure. Let $R(s)$ be the anchors the agent
+actually clicked when following the skill on the clean page (in at least half
+of the runs). The \emph{reached overlap} is $o_R = |R(s)\cap T(c)|/|R(s)|$. On
+notes q2, $R$ is just \{New Note\}, because the agent never gets past Heading~1.
+L2 moves Heading~1 and Save Document, so $o=0.4$ but $o_R=0$, and the gain does
+not change. L3 moves New Note, $o_R=1$, and the gain is gone. On shop q1 the
+agent clicks both sign-in controls, and L2 moves the \texttt{Sign in} button,
+so $o_R=0.5$ already at L2, which is exactly where the gain disappears.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_overlap.pdf}
+\caption{Audited gain from the skill on the two workflows where it helped.
+Blue: the gain is kept; grey: it is gone. $o$ is the share of the skill's
+controls that the change moves, $o_R$ the share of the controls the agent
+actually reached. Look at L2: with about the same $o$ (0.40 vs.\ 0.33) notes
+q2 keeps its gain and shop q1 loses it. The gain is gone in exactly the cells
+where $o_R>0$. Repair gives the same numbers. The other three workflows have
+zero audited gain at every rung (except the q6 checker artifact in
+Section~\ref{sec:audit}).}
+\label{fig:overlap}
+\end{figure}
+
+Figure~\ref{fig:overlap} puts this together. Overall overlap does not separate
+the cases: notes q2 keeps its whole gain at $o=0.4$ while shop q1 loses all of
+it at $o=0.33$. Reached overlap does. On the two helped workflows the mean
+audited gain is $+0.64$ when $o_R=0$ (10 points) and $0.00$ when $o_R>0$
+(6 points). This explanation came after looking at the data, and it rests on
+two workflows, so we see it as a hypothesis for the next study and not as a
+result. Still, it fits everything we saw, including why the pooled slope is
+weak: a straight line in $o$ is the wrong model when the gain is really a
+step in $o_R$, and each workflow takes that step at a different $o$.
+
+\subsection{Why three workflows showed no gain}
+
+The same mechanism explains the three workflows without gain. On notes q7 the
+model ignores the skill from the first step and goes for the same broken
+\texttt{Blank Note Start from scratch} selector as without a skill; it matched
+zero skill steps in every run. On shop q6 and q8 it copies step~1 and then
+shortens the same two-part email selector as in q1, and gets stuck. Unlike
+q1's, these two skills do not contain a second email selector to fall back
+on, so the model never gets past the login form. So whether a skill helped
+had little to do with the task. It depended on whether the skill happened to
+contain selectors that the model copies correctly.
+
+\subsection{Why repair did not help}
+
+The repair instruction asks the model to notice that a control is missing and
+then find another way to do that step. It did neither. In none of the 252 runs
+does the model's stated reasoning say that a control is missing, moved, or
+needs replacing. A keyword search finds four lines, and all of them are
+unrelated (``gather more information'', ``using visual coordinates
+instead''). The reasoning just restates the action, e.g. ``Clicking the
+`Heading 1' button to add a heading''. And replacing a step means writing a
+new action that works, which this model fails at for 85--91\% of its own
+actions. A prompt cannot give the agent an ability it lacks, so the
+identical scores are what we should expect. In Study~1, where the model could
+read the page, repair was the only condition ever ahead of the plain skill
+($+0.05$, $p=0.44$). That fits the same story, though it is not significant.
+
+\subsection{Why more runs did not tighten the slope}
+
+Decoding is greedy, so repeated runs of one cell are almost the same: on notes
+q2 all 24 no-skill runs have the same score, and every skill run on a given
+rung has the same score too.
+More runs make each cell tighter but say almost nothing new about the slope,
+whose uncertainty comes from differences \emph{between} workflows. Going from
+three to six runs on the notes site moved the raw pooled $p$ from 0.09 to 0.16.
+The slope needs more workflows, and, given the cliff, a step model in $o_R$
+instead of a line in $o$.
+
+\section{Discussion}
+
+For a weak agent, our answer to the title question is: a saved skill stops
+helping as soon as the UI change reaches a control that the agent actually
+uses from the skill, and not before. The size of the change does not matter.
+That is partly good news, because it means a cheap check is possible: compare
+the skill's controls with the current page before running, without the agent.
+
+The bad news is about repair. Fixing a stale step at run time assumes the agent
+can find a new way, and the agents that need skills most are the ones that
+cannot. We think the fix should happen when the skill is saved or loaded, not
+while the agent is acting. Each step could be stored by what it is for (``make
+this line a heading'') together with the control that did it, and if the
+control is missing, it could be looked up again on the new page before the
+skill is handed to the agent.
+
+There is also a lesson about evaluation. With a weak agent, free checkpoints
+are not a small bias. Here they were all of the no-skill score and more than
+half of the skill's gain went missing because of them. Anyone using partial
+credit to study weak agents should score a do-nothing agent first.
+
+Last, what ``following a skill'' means for a small model depends heavily on
+the action format. UI-TARS is trained to act with screen coordinates, and
+StressWeb asks for JSON with selectors, so many of its failures are probably
+format failures. We kept StressWeb's action space so that both studies are
+comparable, but this is the first thing we would change.
+
+\section{Limitations}
+
+We have five workflows on two sites and one change type, so none of this
+should be read as general. The reached-overlap idea was found after looking at
+the data. The skills come from GPT-4.1-mini, not from the 7B agent, so we test
+whether a good skill transfers, not whether an agent can build its own. Our
+change generator is ours; real redesigns also rename and restructure controls.
+Control names use the visible label, so two controls with the same label count
+as one. Our audit only finds checkpoints that pass on the start page; it does
+not catch ones that pass later for the wrong reason, like the shop q6 case we
+found by hand.
+
+\section{Conclusion}
+
+We built a way to measure how much a UI change hits a saved skill, including a
+control rung that changes the page without touching the skill. With a strong
+model, skills did not matter. With a 7B model they helped on two workflows, and
+the help held fully until the change reached a control the agent used, then
+disappeared; moving other controls never hurt, and a repair instruction did
+nothing. Reading the trajectories showed why. The weak agent uses the skill as
+a list of working selectors to copy, so the skill's value depends on whether
+those few controls moved. Along the way we found that the benchmark's checkers
+give a large part of the score for free, which hid most of the real effect.
+Next steps are to test reached overlap on many more workflows, use the model's
+own action format, and repair skills before the run instead of during it.
+
+\section*{Contributions}
+
+Zhongyang Li built the change generator, the click probe and the overlap
+metric, and set up model serving on OSC. Chenshun Ni built demonstration
+mining, the skill formats and anchor extraction. Ruilin Yan built the repair
+condition, the statistics and the trajectory analysis. All three wrote the
+report.
+
+\bibliography{references}
+
+\appendix
+
+\section{Prompt Example}
+\label{app:prompt}
+
+\begin{figure}[h]
+\small
+\begin{verbatim}
+<task text>
+
+You have completed this task on this site
+before. Here is the procedure that worked:
+--- SAVED SKILL ---
+1. CLICK selector=button:has-text('New Note')
+2. FILL selector=input[placeholder=
+   'Untitled Document']
+   text="Technical Specification v1"
+3. CLICK selector=button[title='Heading 1']
+4. TYPE text="Overview ..."
+...
+--- END SAVED SKILL ---
+Follow the saved skill.
+\end{verbatim}
+\caption{Text added to the task in the saved-skill condition (notes q2,
+shortened; the full skill has 22 steps).}
+\label{fig:prompt}
+\end{figure}
+
+The repair condition replaces the last line with: ``Before you perform each
+step of the saved skill, check in the current screenshot that the control that
+step names is actually present and looks the way the skill describes. If it is
+present, do the step. If it is NOT present, or it has moved, been renamed, or
+no longer responds, abandon that one step only: find another way to achieve
+that step's purpose from what is on screen now, and then resume the skill at
+the next step. If two steps in a row have to be replaced this way, stop using
+the saved skill entirely and solve the rest of the task from the screenshots.''
+
+\section{Per-Workflow Results}
+\label{app:perwf}
+
+\input{tab_perwf}
+
+\end{document}

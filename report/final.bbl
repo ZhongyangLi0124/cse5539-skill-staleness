@@ -1,0 +1,82 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Bai et~al.(2026)Bai, Wang, Chen, Hao, Shao, Yang, He, and
+  Zhuang}]{bai2026stressweb}
+Haoyue Bai, Dong Wang, Long Chen, Bingguang Hao, Pengyang Shao, Yonghui Yang,
+  Yicheng He, and Chenyi Zhuang. 2026.
+\newblock {StressWeb}: A diagnostic benchmark for web agent robustness under
+  realistic interaction variability.
+\newblock \emph{arXiv preprint arXiv:2604.16385}.
+
+\bibitem[{Chen et~al.(2026)Chen, Zhang, Tang, Lu, Du, Chen, Lu, Xiao, Zhuang,
+  and Shen}]{chen2026evoskill}
+Bofan Chen, Boxuan Zhang, Fei Tang, Zhengxi Lu, Yong Du, Tongbo Chen, Weiming
+  Lu, Jun Xiao, Yueting Zhuang, and Yongliang Shen. 2026.
+\newblock Reflect, revise, reuse: Training-free skill evolution for {GUI}
+  agents.
+\newblock \emph{arXiv preprint arXiv:2609.17653}.
+
+\bibitem[{Deng et~al.(2023)Deng, Gu, Zheng, Chen, Stevens, Wang, Sun, and
+  Su}]{deng2023mind2web}
+Xiang Deng, Yu~Gu, Boyuan Zheng, Shijie Chen, Samuel Stevens, Boshi Wang, Huan
+  Sun, and Yu~Su. 2023.
+\newblock {Mind2Web}: Towards a generalist agent for the web.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36.
+
+\bibitem[{He et~al.(2026)He, Cui, Wu, Ma, Lu, Li, Ding, and
+  Chowdhury}]{he2026skillmigrator}
+Shiqi He, Yue Cui, Feijie Wu, Xinyu Ma, Jiaheng Lu, Yaliang Li, Bolin Ding, and
+  Mosharaf Chowdhury. 2026.
+\newblock Beyond domains: Reusing web skills via transferable interaction
+  patterns.
+\newblock \emph{arXiv preprint arXiv:2606.17645}.
+
+\bibitem[{Qin et~al.(2025)Qin, Ye, Fang, Wang, Liang et~al.}]{qin2025uitars}
+Yujia Qin, Yining Ye, Junjie Fang, Haoming Wang, Shihao Liang, et~al. 2025.
+\newblock {UI-TARS}: Pioneering automated {GUI} interaction with native agents.
+\newblock \emph{arXiv preprint arXiv:2501.12326}.
+
+\bibitem[{Shinn et~al.(2023)Shinn, Cassano, Gopinath, Narasimhan, and
+  Yao}]{shinn2023reflexion}
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu
+  Yao. 2023.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36.
+
+\bibitem[{Wang et~al.(2023)Wang, Xie, Jiang, Mandlekar, Xiao, Zhu, Fan, and
+  Anandkumar}]{wang2023voyager}
+Guanzhi Wang, Yuqi Xie, Yunfan Jiang, Ajay Mandlekar, Chaowei Xiao, Yuke Zhu,
+  Linxi Fan, and Anima Anandkumar. 2023.
+\newblock {Voyager}: An open-ended embodied agent with large language models.
+\newblock \emph{arXiv preprint arXiv:2305.16291}.
+
+\bibitem[{Wang et~al.(2024)Wang, Mao, Fried, and Neubig}]{wang2024awm}
+Zora~Zhiruo Wang, Jiayuan Mao, Daniel Fried, and Graham Neubig. 2024.
+\newblock Agent workflow memory.
+\newblock \emph{arXiv preprint arXiv:2409.07429}.
+
+\bibitem[{Yu et~al.(2025)Yu, Li, Shi, and Qi}]{yu2025polyskill}
+Simon Yu, Gang Li, Weiyan Shi, and Peng Qi. 2025.
+\newblock {PolySkill}: Learning generalizable skills through polymorphic
+  abstraction.
+\newblock \emph{arXiv preprint arXiv:2510.15863}.
+
+\bibitem[{Zheng et~al.(2024)Zheng, Wang, Wang, and An}]{zheng2024synapse}
+Longtao Zheng, Rundong Wang, Xinrun Wang, and Bo~An. 2024.
+\newblock {Synapse}: Trajectory-as-exemplar prompting with memory for computer
+  control.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhou et~al.(2024)Zhou, Xu, Zhu, Zhou, Lo, Sridhar, Cheng, Ou, Bisk,
+  Fried, Alon, and Neubig}]{zhou2024webarena}
+Shuyan Zhou, Frank~F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, Abishek Sridhar,
+  Xianyi Cheng, Tianyue Ou, Yonatan Bisk, Daniel Fried, Uri Alon, and Graham
+  Neubig. 2024.
+\newblock {WebArena}: A realistic web environment for building autonomous
+  agents.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\end{thebibliography}

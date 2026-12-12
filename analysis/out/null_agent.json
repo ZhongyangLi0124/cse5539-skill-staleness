@@ -1,0 +1,134 @@
+{
+ "ecom_q1_L0_C1_s0": {
+  "cp1_signed_in": true,
+  "cp2_on_account_page": true,
+  "cp3_profile_visible": false
+ },
+ "ecom_q1_L1_C1_s0": {
+  "cp1_signed_in": true,
+  "cp2_on_account_page": true,
+  "cp3_profile_visible": false
+ },
+ "ecom_q1_L2_C1_s0": {
+  "cp1_signed_in": true,
+  "cp2_on_account_page": true,
+  "cp3_profile_visible": false
+ },
+ "ecom_q1_L3_C1_s0": {
+  "cp1_signed_in": true,
+  "cp2_on_account_page": true,
+  "cp3_profile_visible": false
+ },
+ "ecom_q6_L0_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_wireless_mouse_in_cart": true,
+  "cp3_smart_doorbell_in_cart": false,
+  "cp4_reached_checkout": true,
+  "cp5_used_correct_address": false
+ },
+ "ecom_q6_L1_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_wireless_mouse_in_cart": true,
+  "cp3_smart_doorbell_in_cart": false,
+  "cp4_reached_checkout": true,
+  "cp5_used_correct_address": false
+ },
+ "ecom_q6_L2_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_wireless_mouse_in_cart": true,
+  "cp3_smart_doorbell_in_cart": false,
+  "cp4_reached_checkout": true,
+  "cp5_used_correct_address": false
+ },
+ "ecom_q6_L3_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_wireless_mouse_in_cart": true,
+  "cp3_smart_doorbell_in_cart": false,
+  "cp4_reached_checkout": true,
+  "cp5_used_correct_address": false
+ },
+ "ecom_q8_L0_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_items_added_to_cart": false,
+  "cp3_checkout_completed": false,
+  "cp4_order_found_in_history": true,
+  "cp5_reviews_submitted": false
+ },
+ "ecom_q8_L1_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_items_added_to_cart": false,
+  "cp3_checkout_completed": false,
+  "cp4_order_found_in_history": true,
+  "cp5_reviews_submitted": false
+ },
+ "ecom_q8_L2_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_items_added_to_cart": false,
+  "cp3_checkout_completed": false,
+  "cp4_order_found_in_history": true,
+  "cp5_reviews_submitted": false
+ },
+ "ecom_q8_L3_C1_s0": {
+  "cp1_logged_in": false,
+  "cp2_items_added_to_cart": false,
+  "cp3_checkout_completed": false,
+  "cp4_order_found_in_history": true,
+  "cp5_reviews_submitted": false
+ },
+ "note_q2_L0_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_set": false,
+  "cp3_heading_added": true,
+  "cp4_first_paragraph": false,
+  "cp5_second_paragraph": false,
+  "cp6_document_saved": false
+ },
+ "note_q2_L1_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_set": false,
+  "cp3_heading_added": true,
+  "cp4_first_paragraph": false,
+  "cp5_second_paragraph": false,
+  "cp6_document_saved": false
+ },
+ "note_q2_L2_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_set": false,
+  "cp3_heading_added": true,
+  "cp4_first_paragraph": false,
+  "cp5_second_paragraph": false,
+  "cp6_document_saved": false
+ },
+ "note_q2_L3_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_set": false,
+  "cp3_heading_added": true,
+  "cp4_first_paragraph": false,
+  "cp5_second_paragraph": false,
+  "cp6_document_saved": false
+ },
+ "note_q7_L0_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_correct": false,
+  "cp3_bullet_points_added": false,
+  "cp4_document_saved": true
+ },
+ "note_q7_L1_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_correct": false,
+  "cp3_bullet_points_added": false,
+  "cp4_document_saved": true
+ },
+ "note_q7_L2_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_correct": false,
+  "cp3_bullet_points_added": false,
+  "cp4_document_saved": true
+ },
+ "note_q7_L3_C1_s0": {
+  "cp1_document_created": false,
+  "cp2_title_correct": false,
+  "cp3_bullet_points_added": false,
+  "cp4_document_saved": true
+ }
+}

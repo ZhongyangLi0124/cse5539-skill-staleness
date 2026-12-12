@@ -1,0 +1,27 @@
+{
+ "clicks": [],
+ "applied": [
+  "button|new note"
+ ],
+ "catalog": {
+  "a|notespace": 233,
+  "button|new note": 233,
+  "a|dashboard": 466,
+  "a|advanced search": 233,
+  "a|templates": 233,
+  "a|notebooks": 466,
+  "a|workspaces": 233,
+  "button|switch to dark mode": 233,
+  "a|settings": 233,
+  "a|workspace": 233,
+  "a|search": 233,
+  "a|account settings": 233,
+  "a|preferences": 233,
+  "a|privacy": 233,
+  "a|help center": 233,
+  "a|documentation": 233,
+  "a|api": 233,
+  "a|support": 233,
+  "button|more": 228
+ }
+}

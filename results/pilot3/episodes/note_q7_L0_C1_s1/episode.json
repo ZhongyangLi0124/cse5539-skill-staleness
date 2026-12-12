@@ -1,0 +1,62 @@
+{
+ "episode": "note_q7_L0_C1_s1",
+ "project": "note",
+ "query_id": 7,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 1,
+ "site": "results/pilot3/sites/note_q7_L0",
+ "change": {
+  "name": "note_q7_L0",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 1.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Create and save a document titled 'Technical Specification v2', with the following bullet points 1. Social media strategy 2. Email campaign 3Influencer partnerships",
+ "max_steps": 30,
+ "started": 1794446336.9304461,
+ "url": "http://localhost:3004",
+ "agent_result": {
+  "success": true,
+  "steps": 9,
+  "execution_time": null,
+  "reason": "done"
+ },
+ "n_clicks": 6,
+ "applied": [],
+ "wall_s": 85.0,
+ "eval": {
+  "query_id": 7,
+  "query": "Create and save a document titled 'Technical Specification v2', with the following bullet points 1. Social media strategy 2. Email campaign 3Influencer partnerships",
+  "overall_success": true,
+  "success_rate": 1.0,
+  "checkpoints": {
+   "cp1_document_created": true,
+   "cp2_title_correct": true,
+   "cp3_bullet_points_added": true,
+   "cp4_document_saved": true
+  },
+  "checkpoints_passed": "4/4",
+  "issues": [],
+  "details": {
+   "document_created": true,
+   "title_found": "Technical Specification v2",
+   "title_found_in": "step_3_20261111@202003553856_raw.html",
+   "bullet_points": {
+    "social_media_strategy": true,
+    "email_campaign": true,
+    "influencer_partnerships": true,
+    "found_in_step": "step_5_20261111@202008903793_raw.html"
+   },
+   "save_method": "manual_save"
+  },
+  "agent_claimed_success": true,
+  "execution_time": 43.19,
+  "total_steps": 9
+ },
+ "success": true,
+ "checkpoint_rate": 1.0
+}

@@ -1,0 +1,76 @@
+free checkpoints: {'ecom_q1': ['cp1_signed_in', 'cp2_on_account_page'], 'ecom_q6': ['cp2_wireless_mouse_in_cart', 'cp4_reached_checkout'], 'ecom_q8': ['cp4_order_found_in_history'], 'note_q2': ['cp3_heading_added'], 'note_q7': ['cp4_document_saved']}
+episodes 252 Counter({'note_q2': 72, 'note_q7': 72, 'ecom_q1': 36, 'ecom_q8': 36, 'ecom_q6': 36})
+note_q2 anchors ['button|new note', 'button|heading 1', 'button|save document', 'button|edit', 'a|dashboard'] 
+    reached ['button|new note']
+note_q7 anchors ['button|new note', 'button|bullet list', 'button|save document', 'button|edit'] 
+    reached []
+ecom_q1 anchors ['a|sign in', 'button|sign in', 'button|edit profile'] 
+    reached ['a|sign in', 'button|sign in']
+ecom_q6 anchors ['a|sign in', 'button|sign in', 'a|electronics', 'button|add to cart', 'a|4', 'button|+', 'button|proceed to checkout', 'button|place order', 'button|orders', 'a|addresses'] 
+    reached ['a|sign in']
+ecom_q8 anchors ['a|sign in', 'button|sign in', 'a|electronics', 'button|add to cart', 'a|3', 'button|proceed to checkout', 'button|place order', 'button|orders', 'button|view details', 'button|write a review', 'button|★', 'button|submit review', 'button|← back to orders'] 
+    reached ['a|sign in']
+
+wf       lv   o     o_r   C1    C2R1  C4   gain(raw) p   | C1r  C2R1r gain(real) p  moved-reached
+note_q2  L0 0.00  0.00  0.17  0.33  0.33  +0.17 0.000 | 0.00  0.40  +0.40 0.000  []
+note_q2  L1 0.00  0.00  0.17  0.33  0.33  +0.17 0.000 | 0.00  0.40  +0.40 0.000  []
+note_q2  L2 0.40  0.00  0.17  0.33  0.33  +0.17 0.000 | 0.00  0.40  +0.40 0.000  []
+note_q2  L3 1.00  1.00  0.17  0.17  0.17  +0.00 1.000 | 0.00  0.00  +0.00 1.000  ['button|new note']
+note_q7  L0 0.00  nan  0.25  0.25  0.21  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+note_q7  L1 0.00  nan  0.25  0.25  0.25  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+note_q7  L2 0.50  nan  0.21  0.25  0.25  +0.04 0.334 | 0.00  0.00  +0.00 1.000  []
+note_q7  L3 1.00  nan  0.21  0.25  0.25  +0.04 0.332 | 0.00  0.00  +0.00 1.000  []
+ecom_q1  L0 0.00  0.00  0.67  1.00  1.00  +0.33 0.011 | 0.00  1.00  +1.00 0.014  []
+ecom_q1  L1 0.00  0.00  0.67  1.00  1.00  +0.33 0.013 | 0.00  1.00  +1.00 0.012  []
+ecom_q1  L2 0.33  0.50  0.67  0.67  0.67  +0.00 1.000 | 0.00  0.00  +0.00 1.000  ['button|sign in']
+ecom_q1  L3 1.00  1.00  0.67  0.67  0.67  +0.00 1.000 | 0.00  0.00  +0.00 1.000  ['a|sign in', 'button|sign in']
+ecom_q6  L0 0.00  0.00  0.20  0.20  0.20  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+ecom_q6  L1 0.00  0.00  0.20  0.20  0.20  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+ecom_q6  L2 0.50  0.00  0.20  0.20  0.20  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+ecom_q6  L3 1.00  1.00  0.40  0.53  0.60  +0.13 0.047 | 0.00  0.22  +0.22 0.047  ['a|sign in']
+ecom_q8  L0 0.00  0.00  0.00  0.00  0.00  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+ecom_q8  L1 0.00  0.00  0.00  0.00  0.00  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+ecom_q8  L2 0.46  0.00  0.00  0.00  0.00  +0.00 1.000 | 0.00  0.00  +0.00 1.000  []
+ecom_q8  L3 1.00  1.00  0.00  0.00  0.00  +0.00 1.000 | 0.00  0.00  +0.00 1.000  ['a|sign in']
+[cp] slope -0.061  workflow-bootstrap CI[-0.206,+0.084] p=0.469 ; point-permutation p=0.157
+[cp] helped wfs: gain when o_R=0 0.233 (n=10), o_R>0 0.000 (n=6)
+[cp_real] slope -0.240  workflow-bootstrap CI[-0.637,+0.102] p=0.268 ; point-permutation p=0.043
+[cp_real] helped wfs: gain when o_R=0 0.640 (n=10), o_R>0 0.000 (n=6)
+
+pooled slope on overall overlap: -0.061 CI[-0.224,+0.084] p=0.481 n=40
+workflows with clean-page gain: ['note_q2', 'ecom_q1']
+gain when change misses reached controls: mean 0.233 (n=10) ; hits: mean 0.000 (n=6)
+by overall overlap <1: 0.194 (n=12) ; =1: 0.000 (n=4)
+
+site-level means
+note L0 cp C1 0.21 C2R1 0.29 C4 0.27 | cp_real C1 0.00 C2R1 0.20 C4 0.20
+note L1 cp C1 0.21 C2R1 0.29 C4 0.29 | cp_real C1 0.00 C2R1 0.20 C4 0.20
+note L2 cp C1 0.19 C2R1 0.29 C4 0.29 | cp_real C1 0.00 C2R1 0.20 C4 0.20
+note L3 cp C1 0.19 C2R1 0.21 C4 0.21 | cp_real C1 0.00 C2R1 0.00 C4 0.00
+ecom L0 cp C1 0.29 C2R1 0.40 C4 0.40 | cp_real C1 0.00 C2R1 0.33 C4 0.33
+ecom L1 cp C1 0.29 C2R1 0.40 C4 0.40 | cp_real C1 0.00 C2R1 0.33 C4 0.33
+ecom L2 cp C1 0.29 C2R1 0.29 C4 0.29 | cp_real C1 0.00 C2R1 0.00 C4 0.00
+ecom L3 cp C1 0.36 C2R1 0.40 C4 0.42 | cp_real C1 0.00 C2R1 0.07 C4 0.11
+
+C4 - C2R1 overall: -0.001 p=0.992
+full successes: {'C1': (0, 84), 'C2R1': (6, 84), 'C4': (6, 84)}
+
+site-level audited gain p (skill arms pooled vs C1)
+note L0 cp gain(C2R1) +0.08 p(skill arms vs C1) 0.006
+note L0 cp_real gain(C2R1) +0.20 p(skill arms vs C1) 0.006
+note L1 cp gain(C2R1) +0.08 p(skill arms vs C1) 0.000
+note L1 cp_real gain(C2R1) +0.20 p(skill arms vs C1) 0.005
+note L2 cp gain(C2R1) +0.10 p(skill arms vs C1) 0.000
+note L2 cp_real gain(C2R1) +0.20 p(skill arms vs C1) 0.006
+note L3 cp gain(C2R1) +0.02 p(skill arms vs C1) 0.438
+note L3 cp_real gain(C2R1) +0.00 p(skill arms vs C1) 1.000
+ecom L0 cp gain(C2R1) +0.11 p(skill arms vs C1) 0.538
+ecom L0 cp_real gain(C2R1) +0.33 p(skill arms vs C1) 0.132
+ecom L1 cp gain(C2R1) +0.11 p(skill arms vs C1) 0.535
+ecom L1 cp_real gain(C2R1) +0.33 p(skill arms vs C1) 0.135
+ecom L2 cp gain(C2R1) +0.00 p(skill arms vs C1) 1.000
+ecom L2 cp_real gain(C2R1) +0.00 p(skill arms vs C1) 1.000
+ecom L3 cp gain(C2R1) +0.04 p(skill arms vs C1) 0.679
+ecom L3 cp_real gain(C2R1) +0.07 p(skill arms vs C1) 0.138
+audited C4 - C2R1: +0.004 p=0.949
+audited C1 mean over all runs: 0.0 max 0.0

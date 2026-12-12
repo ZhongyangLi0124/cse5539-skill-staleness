@@ -1,0 +1,64 @@
+{
+ "episode": "demo_note_q12_s0",
+ "project": "note",
+ "query_id": 12,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "close the Auto-save and change Language to french in settings then save Preferences",
+ "max_steps": 30,
+ "started": 1794442571.529927,
+ "url": "http://localhost:3003",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 6,
+ "applied": [],
+ "wall_s": 605.0,
+ "eval": {
+  "query_id": 12,
+  "query": "close the Auto-save and change Language to french in settings then save Preferences",
+  "overall_success": false,
+  "success_rate": 0.25,
+  "checkpoints": {
+   "cp1_accessed_settings": true,
+   "cp2_disabled_autosave": false,
+   "cp3_changed_language_to_french": false,
+   "cp4_saved_preferences": false
+  },
+  "checkpoints_passed": "1/4",
+  "issues": [
+   "Agent could not access settings dialog to disable auto-save",
+   "Agent could not access settings dialog to change language",
+   "Agent could not complete save action (settings dialog never opened)"
+  ],
+  "details": {
+   "agent_claimed_success": false,
+   "failure_reason": "max_steps",
+   "total_steps": 30,
+   "settings_access_attempted": true,
+   "autosave_action_found": "navigate to settings page to access auto-save and language preferences",
+   "language_action_found": "change the language dropdown from english to french",
+   "french_found_in_html": true,
+   "save_action_found": "navigate to settings page to access auto-save and language preferences"
+  },
+  "agent_claimed_success": false,
+  "execution_time": 580.2,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.25
+}

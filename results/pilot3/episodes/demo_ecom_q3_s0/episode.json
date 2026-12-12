@@ -1,0 +1,59 @@
+{
+ "episode": "demo_ecom_q3_s0",
+ "project": "ecom",
+ "query_id": 3,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_demo",
+ "change": {
+  "name": "ecom_demo",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Browse the Electronics category, find the product Action Camera 4K priced at $199.99, and add two units to the shopping cart.",
+ "max_steps": 30,
+ "started": 1794446861.173208,
+ "url": "http://localhost:3000",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 19,
+ "applied": [],
+ "wall_s": 115.0,
+ "eval": {
+  "query_id": 3,
+  "query": "Browse the Electronics category, find the product Action Camera 4K priced at $199.99, and add two units to the shopping cart.",
+  "overall_success": false,
+  "success_rate": 0.6,
+  "checkpoints": {
+   "cp1_navigated_to_electronics": true,
+   "cp2_found_action_camera_4k": false,
+   "cp3_correct_price_199_99": true,
+   "cp4_quantity_set_to_2": false,
+   "cp5_added_to_cart": true
+  },
+  "checkpoints_passed": "3/5",
+  "issues": [
+   "Product 'Action Camera 4K' not found on final page",
+   "Could not find quantity input value"
+  ],
+  "details": {
+   "electronics_url": "http://localhost:3000/category/electronics",
+   "price_found_in_html": true,
+   "cart_count": 4
+  },
+  "agent_claimed_success": false,
+  "execution_time": 105.02,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6
+}

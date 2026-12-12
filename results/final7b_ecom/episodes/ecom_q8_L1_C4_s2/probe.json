@@ -1,0 +1,58 @@
+{
+ "clicks": [
+  {
+   "t": 1796534216253,
+   "ctl": true,
+   "sig": "a|sign in",
+   "tag": "a",
+   "id": null,
+   "cls": "header-action",
+   "url": "/",
+   "x": 1460,
+   "y": 41,
+   "blocked": false
+  }
+ ],
+ "applied": [
+  "a|0",
+  "a|explore collection",
+  "a|clothingbrowse now",
+  "a|laptop stand aluminum(167)$45.99",
+  "a|portable ssd 1tb(112)$129.99"
+ ],
+ "catalog": {
+  "a|marketplace": 422,
+  "a|0": 422,
+  "a|sign in": 422,
+  "a|explore collection": 9,
+  "a|view all": 9,
+  "button|subscribe": 9,
+  "a|electronics": 843,
+  "a|home & garden": 843,
+  "a|clothing": 843,
+  "a|books": 843,
+  "a|contact": 422,
+  "a|shipping": 422,
+  "a|returns": 422,
+  "a|faq": 422,
+  "a|about": 422,
+  "a|careers": 422,
+  "a|press": 422,
+  "a|terms": 422,
+  "button|more": 443,
+  "a|electronicsbrowse now": 8,
+  "a|home & gardenbrowse now": 8,
+  "a|clothingbrowse now": 8,
+  "a|booksbrowse now": 8,
+  "a|wireless headphones(128)$79.99": 8,
+  "a|smart watch pro(89)$299.99": 8,
+  "a|usb-c cable 6ft(256)$12.99": 8,
+  "a|laptop stand aluminum(167)$45.99": 8,
+  "a|wireless mouse(201)$24.99": 8,
+  "a|mechanical keyboard(145)$119.99": 8,
+  "a|4k webcam(78)$89.99": 8,
+  "a|portable ssd 1tb(112)$129.99": 8,
+  "button|sign in": 413,
+  "button|sign up": 413
+ }
+}

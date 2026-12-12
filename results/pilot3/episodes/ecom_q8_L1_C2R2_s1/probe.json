@@ -1,0 +1,55 @@
+{
+ "clicks": [
+  {
+   "t": 1794450396405,
+   "ctl": true,
+   "sig": "a|sign in",
+   "tag": "a",
+   "id": null,
+   "cls": "header-action",
+   "url": "/",
+   "x": 1552,
+   "y": 41,
+   "blocked": false
+  }
+ ],
+ "applied": [
+  "a|laptop stand aluminum(167)$45.99",
+  "a|mechanical keyboard(145)$119.99"
+ ],
+ "catalog": {
+  "a|marketplace": 367,
+  "a|electronics": 734,
+  "a|home & garden": 734,
+  "a|clothing": 734,
+  "a|books": 734,
+  "a|0": 367,
+  "a|sign in": 367,
+  "a|explore collection": 5,
+  "a|electronicsbrowse now": 5,
+  "a|home & gardenbrowse now": 5,
+  "a|clothingbrowse now": 5,
+  "a|booksbrowse now": 5,
+  "a|view all": 5,
+  "a|wireless headphones(128)$79.99": 5,
+  "a|smart watch pro(89)$299.99": 5,
+  "a|usb-c cable 6ft(256)$12.99": 5,
+  "a|laptop stand aluminum(167)$45.99": 5,
+  "a|wireless mouse(201)$24.99": 5,
+  "a|mechanical keyboard(145)$119.99": 5,
+  "a|4k webcam(78)$89.99": 5,
+  "a|portable ssd 1tb(112)$129.99": 5,
+  "button|subscribe": 5,
+  "a|contact": 367,
+  "a|shipping": 367,
+  "a|returns": 367,
+  "a|faq": 367,
+  "a|about": 367,
+  "a|careers": 367,
+  "a|press": 367,
+  "a|terms": 367,
+  "button|more": 4,
+  "button|sign in": 362,
+  "button|sign up": 362
+ }
+}

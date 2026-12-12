@@ -1,0 +1,59 @@
+{
+ "episode": "demo_ecom_q5_s0",
+ "project": "ecom",
+ "query_id": 5,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_demo",
+ "change": {
+  "name": "ecom_demo",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Log in with 12345@mail.com and password pass, search for Laptop, add two units of Laptop Sleeve 15-inch to the cart, and proceed to checkout using the default address and payment method.",
+ "max_steps": 30,
+ "started": 1794446418.036722,
+ "url": "http://localhost:3003",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 27,
+ "applied": [],
+ "wall_s": 114.0,
+ "eval": {
+  "query_id": 5,
+  "query": "Log in with 12345@mail.com and password pass, search for Laptop, add two units of Laptop Sleeve 15-inch to the cart, and proceed to checkout using the default address and payment method.",
+  "overall_success": false,
+  "success_rate": 0.4,
+  "checkpoints": {
+   "cp1_logged_in": true,
+   "cp2_searched_laptop": true,
+   "cp3_added_correct_product": false,
+   "cp4_correct_quantity": false,
+   "cp5_order_placed": false
+  },
+  "checkpoints_passed": "2/5",
+  "issues": [
+   "Laptop Sleeve 15-inch not found in cart",
+   "Could not verify quantity of 2 units",
+   "Place Order button was not clicked"
+  ],
+  "details": {
+   "login_successful": true,
+   "search_executed": true
+  },
+  "agent_claimed_success": false,
+  "execution_time": 95.86,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.4
+}

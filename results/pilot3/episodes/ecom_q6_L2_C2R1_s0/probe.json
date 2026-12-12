@@ -1,0 +1,24 @@
+{
+ "clicks": [],
+ "applied": [
+  "a|electronics"
+ ],
+ "catalog": {
+  "a|marketplace": 3,
+  "a|electronics": 6,
+  "a|home & garden": 6,
+  "a|clothing": 6,
+  "a|books": 6,
+  "a|0": 3,
+  "a|sign in": 3,
+  "a|contact": 3,
+  "a|shipping": 3,
+  "a|returns": 3,
+  "a|faq": 3,
+  "a|about": 3,
+  "a|careers": 3,
+  "a|press": 3,
+  "a|terms": 3,
+  "button|more": 4
+ }
+}

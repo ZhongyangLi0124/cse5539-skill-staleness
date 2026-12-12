@@ -1,0 +1,35 @@
+{
+ "clicks": [],
+ "applied": [
+  "button|new note",
+  "button|edit"
+ ],
+ "catalog": {
+  "a|notespace": 394,
+  "button|new note": 394,
+  "a|dashboard": 788,
+  "a|advanced search": 394,
+  "a|templates": 394,
+  "a|notebooks": 788,
+  "a|workspaces": 394,
+  "button|switch to dark mode": 394,
+  "a|settings": 394,
+  "button|blank notestart from scratch": 394,
+  "button|from templateuse a template": 394,
+  "button|advanced searchfind with filters": 394,
+  "button|workspacecollaborate with team": 394,
+  "button|view all": 394,
+  "button|edit": 2364,
+  "button|share": 2364,
+  "a|workspace": 394,
+  "a|search": 394,
+  "a|account settings": 394,
+  "a|preferences": 394,
+  "a|privacy": 394,
+  "a|help center": 394,
+  "a|documentation": 394,
+  "a|api": 394,
+  "a|support": 394,
+  "button|more": 2751
+ }
+}

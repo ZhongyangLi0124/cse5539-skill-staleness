@@ -1,0 +1,60 @@
+{
+ "episode": "demo_ecom_q7_s0",
+ "project": "ecom",
+ "query_id": 7,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_demo",
+ "change": {
+  "name": "ecom_demo",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Log in with 12345@mail.com and password pass, purchase one Wireless Mouse, locate the order in order history, view its details, and submit a 5-star review with the text Excellent quality and fast delivery.",
+ "max_steps": 30,
+ "started": 1794445323.228936,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": true,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "done"
+ },
+ "n_clicks": 27,
+ "applied": [],
+ "wall_s": 174.8,
+ "eval": {
+  "query_id": 7,
+  "query": "Log in with 12345@mail.com and password pass, purchase one Wireless Mouse, locate the order in order history, view its details, and submit a 5-star review with the text Excellent quality and fast delivery.",
+  "overall_success": false,
+  "success_rate": 0.6,
+  "checkpoints": {
+   "cp1_logged_in": true,
+   "cp2_wireless_mouse_purchased": false,
+   "cp3_order_found_in_history": false,
+   "cp4_order_details_viewed": true,
+   "cp5_review_submitted": true
+  },
+  "checkpoints_passed": "3/5",
+  "issues": [
+   "Purchase was not completed",
+   "Wireless Mouse order not found in order history",
+   "5-star rating found but review text incorrect"
+  ],
+  "details": {
+   "login_status": "Logged in successfully",
+   "order_details": "Order details viewed",
+   "review_status": "5-star review submitted with correct text"
+  },
+  "agent_claimed_success": true,
+  "execution_time": 162.35,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6
+}

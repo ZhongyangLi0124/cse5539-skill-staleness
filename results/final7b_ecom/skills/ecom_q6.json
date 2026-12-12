@@ -1,0 +1,22 @@
+{
+ "project": "ecom",
+ "query_id": 6,
+ "task": "Log in with 12345@mail.com and password pass, purchase two Wireless Mouse items and one Smart Doorbell Camera, and use the address 456 Oak Ave, New York, NY 10001, USA during checkout.",
+ "source_episode": "demo_ecom_q6_s1",
+ "anchors": [
+  "a|sign in",
+  "button|sign in",
+  "a|electronics",
+  "button|add to cart",
+  "a|4",
+  "button|+",
+  "button|proceed to checkout",
+  "button|place order",
+  "button|orders",
+  "a|addresses"
+ ],
+ "n_steps": 28,
+ "R1": "1. CLICK selector=a:has-text('Sign In')\n2. FILL selector=input[placeholder='Email Address'], input[type='email'] text=\"12345@mail.com\"\n3. FILL selector=input[name='password'] text=\"pass\"\n4. CLICK selector=button:has-text('Sign In')\n5. CLICK selector=a:has-text('Electronics')\n6. CLICK selector=button:has-text('Add to Cart') >> nth=3\n7. CLICK selector=button:has-text('Add to Cart') >> nth=14\n8. CLICK selector=button:has-text('Add to Cart') >> nth=13\n9. CLICK selector=button:has-text('Add to Cart') >> nth=14\n10. CLICK selector=a:has-text('4')\n11. NAVIGATE url=http://localhost:3004/electronics\n12. NAVIGATE url=http://localhost:3004/cart\n13. CLICK selector=button:has-text('+') >> nth=2\n14. NAVIGATE url=http://localhost:3004/electronics\n15. NAVIGATE url=http://localhost:3004/cart\n16. CLICK selector=button:has-text('+') >> nth=0\n17. CLICK selector=button:has-text('Proceed to Checkout')\n18. FILL selector=input[name='address'] text=\"456 Oak Ave\"\n19. FILL selector=input[name='city'] text=\"New York\"\n20. FILL selector=input[name='zipCode'] text=\"10001\"\n21. FILL selector=input[name='zipCode'] text=\"10001\"\n22. FILL selector=input[name='country'] text=\"USA\"\n23. SCROLL\n24. CLICK selector=button:has-text('Place Order')\n25. CLICK selector=button:has-text('Orders')\n26. CLICK selector=a:has-text('Addresses')\n27. CLICK selector=a:has-text('Electronics')\n28. CLICK selector=button:has-text('Add to Cart') >> nth=16",
+ "R2": "1. Open the site and sign in using the email \"12345@mail.com\" and password \"pass\".  \n2. Navigate to the Electronics section.  \n3. Add two Wireless Mouse items and one Smart Doorbell Camera to the cart.  \n4. Go to the cart and adjust quantities to have two Wireless Mouse items and one Smart Doorbell Camera.  \n5. Proceed to checkout.  \n6. Enter the shipping address: 456 Oak Ave, New York, NY 10001, USA.  \n7. Place the order.  \n8. Verify the order by viewing the Orders page.",
+ "R3": "1. [expect: Sign-in page with email and password fields visible] Open the site and sign in using the email \"12345@mail.com\" and password \"pass\".  \n2. [expect: Homepage or user dashboard visible after sign-in] Navigate to the Electronics section.  \n3. [expect: Electronics section page with product listings visible] Add two Wireless Mouse items and one Smart Doorbell Camera to the cart.  \n4. [expect: Cart page showing added items and quantity controls visible] Go to the cart and adjust quantities to have two Wireless Mouse items and one Smart Doorbell Camera.  \n5. [expect: Cart page with checkout button visible] Proceed to checkout.  \n6. [expect: Checkout page with shipping address form visible] Enter the shipping address: 456 Oak Ave, New York, NY 10001, USA.  \n7. [expect: Checkout page with place order button visible] Place the order.  \n8. [expect: Orders page listing recent orders visible] Verify the order by viewing the Orders page."
+}

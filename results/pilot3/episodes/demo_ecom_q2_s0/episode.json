@@ -1,0 +1,56 @@
+{
+ "episode": "demo_ecom_q2_s0",
+ "project": "ecom",
+ "query_id": 2,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_demo",
+ "change": {
+  "name": "ecom_demo",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Search for laptop, select the first product in the search results, and add it to the shopping cart.",
+ "max_steps": 30,
+ "started": 1794445757.0773618,
+ "url": "http://localhost:3006",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 27,
+ "applied": [],
+ "wall_s": 144.0,
+ "eval": {
+  "query_id": 2,
+  "query": "Search for laptop, select the first product in the search results, and add it to the shopping cart.",
+  "overall_success": false,
+  "success_rate": 0.0,
+  "checkpoints": {
+   "cp1_search_executed": false,
+   "cp2_first_product_selected": false,
+   "cp3_product_added_to_cart": false
+  },
+  "checkpoints_passed": "0/3",
+  "issues": [
+   "Search for 'laptop' was not executed",
+   "No products found in search results",
+   "Cart is empty (count: 0)"
+  ],
+  "details": {
+   "final_cart_count": 0
+  },
+  "agent_claimed_success": false,
+  "execution_time": 131.61,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.0
+}

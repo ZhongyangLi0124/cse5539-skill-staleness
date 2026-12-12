@@ -1,0 +1,181 @@
+{
+ "episode": "demo_ecom_q4_s0",
+ "project": "ecom",
+ "query_id": 4,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_demo",
+ "change": {
+  "name": "ecom_demo",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "Add three items to the shopping cart and then remove two of them.",
+ "max_steps": 30,
+ "started": 1794444855.855694,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 0,
+ "applied": [],
+ "wall_s": 465.9,
+ "eval": {
+  "query_id": 4,
+  "query": "Add three items to the shopping cart and then remove two of them.",
+  "overall_success": false,
+  "success_rate": 0.0,
+  "checkpoints": {
+   "cp1_three_items_added": false,
+   "cp2_two_items_removed": false,
+   "cp3_final_cart_correct": false
+  },
+  "checkpoints_passed": "0/3",
+  "issues": [
+   "Cart never reached 3 items (max was 0)",
+   "No removal actions detected in cart history",
+   "Cart is empty in final state - should have 1 item remaining"
+  ],
+  "details": {
+   "max_cart_count": 0,
+   "cart_history": [
+    [
+     10,
+     0
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     13,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     15,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     17,
+     0
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     21,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     23,
+     0
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     25,
+     0
+    ],
+    [
+     26,
+     0
+    ],
+    [
+     27,
+     0
+    ],
+    [
+     28,
+     0
+    ],
+    [
+     29,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     30,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "removal_detected": false,
+   "final_cart_count": 0,
+   "final_cart_items": []
+  },
+  "agent_claimed_success": false,
+  "execution_time": 444.33,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.0
+}

@@ -1,0 +1,45 @@
+{
+ "clicks": [
+  {
+   "t": 1794441354648,
+   "ctl": true,
+   "sig": "button|switch to dark mode",
+   "tag": "button",
+   "id": null,
+   "cls": "nav-link",
+   "url": "/dashboard",
+   "x": 1520,
+   "y": 32,
+   "blocked": false
+  }
+ ],
+ "applied": [],
+ "catalog": {
+  "a|notespace": 11,
+  "button|new note": 11,
+  "a|dashboard": 22,
+  "a|advanced search": 11,
+  "a|templates": 11,
+  "a|notebooks": 22,
+  "a|workspaces": 11,
+  "button|switch to dark mode": 8,
+  "a|settings": 11,
+  "a|workspace": 11,
+  "a|search": 11,
+  "a|account settings": 11,
+  "a|preferences": 11,
+  "a|privacy": 11,
+  "a|help center": 11,
+  "a|documentation": 11,
+  "a|api": 11,
+  "a|support": 11,
+  "button|blank notestart from scratch": 8,
+  "button|from templateuse a template": 8,
+  "button|advanced searchfind with filters": 8,
+  "button|workspacecollaborate with team": 8,
+  "button|view all": 8,
+  "button|edit": 48,
+  "button|share": 48,
+  "button|switch to light mode": 3
+ }
+}

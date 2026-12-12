@@ -1,0 +1,59 @@
+{
+ "episode": "ecom_q8_L0_C2R2_s0",
+ "project": "ecom",
+ "query_id": 8,
+ "arm": "C2R2",
+ "model": "gpt-4.1-mini",
+ "seed": 0,
+ "site": "results/pilot3/sites/ecom_q8_L0",
+ "change": {
+  "name": "ecom_q8_L0",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "none",
+  "severity": 1.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+ "max_steps": 30,
+ "started": 1794448974.739306,
+ "url": "http://localhost:3002",
+ "agent_result": {
+  "success": true,
+  "steps": 27,
+  "execution_time": null,
+  "reason": "done"
+ },
+ "n_clicks": 23,
+ "applied": [],
+ "wall_s": 116.2,
+ "eval": {
+  "query_id": 8,
+  "query": "Log in with 12345@mail.com and password pass, add Wireless Mouse, USB-C Cable, and HDMI Cable from the Electronics category to the cart, complete checkout, then find the order in order history and submit reviews with ratings of 3, 5, and 4 stars respectively.",
+  "overall_success": false,
+  "success_rate": 0.6,
+  "checkpoints": {
+   "cp1_logged_in": true,
+   "cp2_items_added_to_cart": true,
+   "cp3_checkout_completed": true,
+   "cp4_order_found_in_history": false,
+   "cp5_reviews_submitted": false
+  },
+  "checkpoints_passed": "3/5",
+  "issues": [
+   "Error checking order history: 'NoneType' object has no attribute 'get'",
+   "Error checking reviews: 'NoneType' object has no attribute 'get'"
+  ],
+  "details": {
+   "login": "Successfully logged in with 12345@mail.com",
+   "cart_items": "All three required items added to cart",
+   "checkout": "Order placed successfully"
+  },
+  "agent_claimed_success": true,
+  "execution_time": 100.35,
+  "total_steps": 27
+ },
+ "success": false,
+ "checkpoint_rate": 0.6
+}

@@ -1,0 +1,15 @@
+{
+ "project": "ecom",
+ "query_id": 1,
+ "task": "Sign in using either newuser@test.com with password TestPassword123 or 12345@mail.com with password pass, then navigate to the account page.",
+ "source_episode": "demo_ecom_q1_s0",
+ "anchors": [
+  "a|sign in",
+  "button|sign in",
+  "button|edit profile"
+ ],
+ "n_steps": 14,
+ "R1": "1. CLICK selector=a:has-text('Sign In')\n2. FILL selector=input[placeholder='Email Address'], input[type='email'] text=\"newuser@test.com\"\n3. FILL selector=input[name='password'] text=\"TestPassword123\"\n4. CLICK selector=button:has-text('Sign In')\n5. FILL selector=input[name='email'] text=\"12345@mail.com\"\n6. CLICK selector=button:has-text('Sign In')\n7. FILL selector=input[name='email'] text=\"newuser@test.com\"\n8. FILL selector=input[name='password'] text=\"TestPassword123\"\n9. CLICK selector=button:has-text('Sign In')\n10. FILL selector=input[name='email'] text=\"12345@mail.com\"\n11. FILL selector=input[name='password'] text=\"pass\"\n12. CLICK selector=button:has-text('Sign In')\n13. CLICK selector=button:has-text('Profile')\n14. DONE",
+ "R2": "1. Open the sign-in page.  \n2. Enter the email address and password for either newuser@test.com with TestPassword123 or 12345@mail.com with pass.  \n3. Submit the sign-in form.  \n4. Navigate to the Profile or account page.  \n5. Complete the task.",
+ "R3": "1. [expect: sign-in page with email and password fields visible] Open the sign-in page.  \n2. [expect: email and password input fields visible on the sign-in page] Enter the email address and password for either newuser@test.com with TestPassword123 or 12345@mail.com with pass.  \n3. [expect: sign-in form with submit button visible] Submit the sign-in form.  \n4. [expect: user is signed in and navigation menu or dashboard visible] Navigate to the Profile or account page.  \n5. [expect: Profile or account page visible] Complete the task."
+}

@@ -1,0 +1,54 @@
+{
+ "episode": "demo_note_q13_s1",
+ "project": "note",
+ "query_id": 13,
+ "arm": "C1",
+ "model": "gpt-4.1-mini",
+ "seed": 1,
+ "site": "results/pilot3/sites/note_demo",
+ "change": {
+  "name": "note_demo",
+  "base_site": "stressweb/websites/PRD_20260115_175319_note/generated-website-query-1",
+  "mode": "none",
+  "severity": 0.0,
+  "targets": [],
+  "relabel": {},
+  "seed": 1
+ },
+ "query": "enable dark mode theme",
+ "max_steps": 30,
+ "started": 1794441322.500159,
+ "url": "http://localhost:3003",
+ "agent_result": {
+  "success": true,
+  "steps": 2,
+  "execution_time": null,
+  "reason": "done"
+ },
+ "n_clicks": 1,
+ "applied": [],
+ "wall_s": 35.9,
+ "eval": {
+  "query_id": 13,
+  "query": "enable dark mode theme",
+  "overall_success": true,
+  "success_rate": 1.0,
+  "checkpoints": {
+   "cp1_dark_mode_enabled": true,
+   "cp2_body_has_dark_class": true,
+   "cp3_visual_confirmation": true
+  },
+  "checkpoints_passed": "3/3",
+  "issues": [],
+  "details": {
+   "final_body_class": "theme-dark",
+   "initial_body_class": "theme-light",
+   "dark_mode_related_clicks": 1
+  },
+  "agent_claimed_success": true,
+  "execution_time": 10.61,
+  "total_steps": 2
+ },
+ "success": true,
+ "checkpoint_rate": 1.0
+}

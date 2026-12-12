@@ -1,0 +1,13 @@
+{
+ "project": "note",
+ "query_id": 13,
+ "task": "enable dark mode theme",
+ "source_episode": "demo_note_q13_s1",
+ "anchors": [
+  "button|switch to dark mode"
+ ],
+ "n_steps": 2,
+ "R1": "1. CLICK selector=button[title='Switch to dark mode']\n2. DONE",
+ "R2": "1. Click the button to switch to dark mode.",
+ "R3": "1. [expect: light mode button visible] Click the button to switch to dark mode."
+}

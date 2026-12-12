@@ -1,0 +1,76 @@
+{
+ "episode": "ecom_q6_L3_C2R1_s1",
+ "project": "ecom",
+ "query_id": 6,
+ "arm": "C2R1",
+ "model": "gpt-4.1-mini",
+ "seed": 1,
+ "site": "results/pilot3/sites/ecom_q6_L3",
+ "change": {
+  "name": "ecom_q6_L3",
+  "base_site": "stressweb/websites/PRD_20260126_155324_ecom/generated-website-query-1",
+  "mode": "relocate",
+  "severity": 1.0,
+  "targets": [
+   "a|sign in",
+   "button|sign in",
+   "a|electronics",
+   "button|add to cart",
+   "a|4",
+   "button|+",
+   "button|proceed to checkout",
+   "button|place order",
+   "button|orders",
+   "a|addresses"
+  ],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Log in with 12345@mail.com and password pass, purchase two Wireless Mouse items and one Smart Doorbell Camera, and use the address 456 Oak Ave, New York, NY 10001, USA during checkout.",
+ "max_steps": 30,
+ "started": 1794452265.4160268,
+ "url": "http://localhost:3000",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 14,
+ "applied": [
+  "a|electronics",
+  "a|sign in",
+  "button|add to cart",
+  "a|4"
+ ],
+ "wall_s": 305.4,
+ "eval": {
+  "query_id": 6,
+  "query": "Log in with 12345@mail.com and password pass, purchase two Wireless Mouse items and one Smart Doorbell Camera, and use the address 456 Oak Ave, New York, NY 10001, USA during checkout.",
+  "overall_success": false,
+  "success_rate": 0.6,
+  "checkpoints": {
+   "cp1_logged_in": false,
+   "cp2_wireless_mouse_in_cart": true,
+   "cp3_smart_doorbell_in_cart": true,
+   "cp4_reached_checkout": true,
+   "cp5_used_correct_address": false
+  },
+  "checkpoints_passed": "3/5",
+  "issues": [
+   "Failed to log in with correct credentials",
+   "Failed to use the correct address (456 Oak Ave, New York, NY 10001, USA)"
+  ],
+  "details": {
+   "wireless_mouse_add_attempts": 7,
+   "smart_doorbell_add_attempts": 14,
+   "reached_checkout_page": true,
+   "filled_address_parts": []
+  },
+  "agent_claimed_success": false,
+  "execution_time": 293.2,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.6
+}

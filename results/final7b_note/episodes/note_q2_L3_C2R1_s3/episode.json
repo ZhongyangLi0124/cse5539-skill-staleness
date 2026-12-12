@@ -1,0 +1,72 @@
+{
+ "episode": "note_q2_L3_C2R1_s3",
+ "project": "note",
+ "query_id": 2,
+ "arm": "C2R1",
+ "model": "ByteDance-Seed/UI-TARS-1.5-7B",
+ "seed": 3,
+ "site": "results/final7b_note/sites/note_q2_L3",
+ "change": {
+  "name": "note_q2_L3",
+  "base_site": "run/note_site",
+  "mode": "relocate",
+  "severity": 1.0,
+  "targets": [
+   "button|new note",
+   "button|heading 1",
+   "button|save document",
+   "button|edit",
+   "a|dashboard"
+  ],
+  "relabel": {},
+  "seed": 7
+ },
+ "query": "Create a new document titled 'Technical Specification v1', add a heading 'Overview', write the following paragraphs: 'This document outlines the technical specifications for our new product feature. The implementation will follow industry best practices and security standards.' and 'The system architecture consists of three main components: frontend interface, backend API, and database layer. Each component will be developed and tested independently before integration.', then save the document.",
+ "max_steps": 30,
+ "started": 1796553379.973949,
+ "url": "http://localhost:3031",
+ "agent_result": {
+  "success": false,
+  "steps": 30,
+  "execution_time": null,
+  "reason": "max_steps"
+ },
+ "n_clicks": 0,
+ "applied": [
+  "button|new note",
+  "a|dashboard",
+  "button|edit"
+ ],
+ "wall_s": 555.1,
+ "eval": {
+  "query_id": 2,
+  "query": "Create a new document titled 'Technical Specification v1', add a heading 'Overview', write the following paragraphs: 'This document outlines the technical specifications for our new product feature. The implementation will follow industry best practices and security standards.' and 'The system architecture consists of three main components: frontend interface, backend API, and database layer. Each component will be developed and tested independently before integration.', then save the document.",
+  "overall_success": false,
+  "success_rate": 0.16666666666666666,
+  "checkpoints": {
+   "cp1_document_created": false,
+   "cp2_title_set": false,
+   "cp3_heading_added": true,
+   "cp4_first_paragraph": false,
+   "cp5_second_paragraph": false,
+   "cp6_document_saved": false
+  },
+  "checkpoints_passed": "1/6",
+  "issues": [
+   "New Note button was not clicked successfully",
+   "Document title 'Technical Specification v1' not found",
+   "First paragraph not found in document",
+   "Second paragraph not found in document",
+   "No explicit save action found, but document may be auto-saved"
+  ],
+  "details": {
+   "heading_found": "Overview",
+   "note": "Agent got stuck trying to add the second paragraph and reached max steps"
+  },
+  "agent_claimed_success": false,
+  "execution_time": 538.54,
+  "total_steps": 30
+ },
+ "success": false,
+ "checkpoint_rate": 0.16666666666666666
+}

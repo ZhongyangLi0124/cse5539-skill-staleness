@@ -1,0 +1,16 @@
+{
+ "project": "note",
+ "query_id": 7,
+ "task": "Create and save a document titled 'Technical Specification v2', with the following bullet points 1. Social media strategy 2. Email campaign 3Influencer partnerships",
+ "source_episode": "demo_note_q7_s1",
+ "anchors": [
+  "button|new note",
+  "button|bullet list",
+  "button|save document",
+  "button|edit"
+ ],
+ "n_steps": 13,
+ "R1": "1. CLICK selector=button:has-text('New Note')\n2. FILL selector=input[placeholder='Untitled Document'] text=\"Technical Specification v2\"\n3. CLICK selector=button[title='Bullet List']\n4. TYPE text=\"Social media strategy\nEmail campaign\nInfluencer partnerships\"\n5. CLICK selector=button:has-text('Save Document')\n6. CLICK selector=button:has-text('Edit')\n7. CLICK selector=button:has-text('Save Document')\n8. CLICK selector=button:has-text('Edit')\n9. TYPE text=\"Influencer partnerships\"\n10. CLICK selector=button:has-text('Save Document')\n11. DONE",
+ "R2": "1. Open a new blank document.  \n2. Title the document \"Technical Specification v2\".  \n3. Enable the bullet list format.  \n4. Enter the bullet points:  \n   - Social media strategy  \n   - Email campaign  \n   - Influencer partnerships  \n5. Save the document.",
+ "R3": "1. [expect: blank new document screen] Open a new blank document.  \n2. [expect: blank new document screen] Title the document \"Technical Specification v2\".  \n3. [expect: document titled \"Technical Specification v2\" visible] Enable the bullet list format.  \n4. [expect: bullet list format enabled in document] Enter the bullet points:  \n   - Social media strategy  \n   - Email campaign  \n   - Influencer partnerships  \n5. [expect: document with title and bullet points visible] Save the document."
+}
