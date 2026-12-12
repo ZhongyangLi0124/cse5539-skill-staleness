@@ -35,14 +35,14 @@ shrink as overlap grew; it stayed at full size and then went to zero.
 Moving other controls cost nothing, and a check-before-each-step repair
 instruction did not help at all. The pooled slope over overlap was not
 significant. To explain this we went through all 252 trajectories and also
-scored a do-nothing agent. Two things came out. First, the checkers give
-0.17--0.67 of the score for free; after removing those checkpoints, the 7B
-agent without a skill made no real progress in any of its 84 runs. Second,
-the agent mostly writes selectors that do not exist and repeats them until it
-runs out of steps, and the skill helps only because the agent copies a few of
-its selectors exactly. So what decides the gain is whether the change hits
-the controls the agent actually reaches, not the overall overlap. This explains
-the cliff, the workflows with no gain, and why repair could not work.
+scored a do-nothing agent. The checkers give 0.17--0.67 of the score for
+free, and after removing those checkpoints the 7B agent without a skill made
+no real progress in any of its 84 runs. The agent also mostly writes
+selectors that do not exist and repeats them until it runs out of steps; the
+skill helps only because the agent copies a few of its selectors exactly.
+The gain then depends on whether the change hits the few controls the agent
+actually reaches, and the overall overlap matters much less. This accounts
+for the cliff, for the workflows with no gain, and for the failed repair.
 All code and run records are at this link:
 \href{https://github.com/ZhongyangLi0124/cse5539-skill-staleness}{\faGithub}.
 \end{abstract}
@@ -173,8 +173,8 @@ Both sets use the same names, so $o$ is computed exactly, before the run.
 
 For each workflow we build the four sites in Table~\ref{tab:ladder}. L1 moves
 controls that sit on the same pages but are not anchors, at least as many as
-L3 moves. If the skill's gain drops at L3 and not at L1, the reason is that the
-skill's own steps went stale, not that the page just looks different.
+L3 moves. If the skill's gain drops at L3 but stays at L1, we can blame the skill's own
+steps, since the page looks just as different at L1.
 
 \begin{table}[t]
 \centering
@@ -203,7 +203,7 @@ selectors, is the skill (an example is in Appendix~\ref{app:prompt}). In the
 midterm study we also tried a ``semantic'' version with every locator removed.
 It did a bit worse than the literal one ($-0.075$, $p=0.11$), so the final study
 uses only the literal version. Each skill condition gets the right skill for
-its task, so we measure transfer, not retrieval.
+its task, so retrieval is not part of what we measure.
 
 \subsection{Conditions}
 
@@ -341,7 +341,7 @@ L0, L1 and L2 and nothing at L3. On shop q1 the skill runs are the only full
 task successes in the whole study (all 12 skill runs at L0 and L1, $p\approx0.01$
 per rung), and at L2 and L3 the gain is zero. On the other three workflows the
 skill did not help even on the unchanged page, so it had nothing to lose. In
-both helped workflows the shape is a step, not a slope.
+both helped workflows the gain goes away in one step instead of slowly.
 
 \begin{figure}[t]
 \centering
@@ -375,14 +375,14 @@ the null result of Study~1.
 \subsection{Why GPT-4.1-mini showed nothing}
 \label{sec:why-gpt}
 
-Three things explain Study~1. First, there was no room to improve. A skill
-only exists for a task the model already solved without help, so no skill is
+We see three reasons for Study~1. To start with, there was no room to
+improve. A skill only exists for a task the model already solved without help, so no skill is
 strong on exactly those tasks (0.85 on the clean page, 1.00 on one workflow).
-Second, the skill told the model nothing new. Once the model could see a list
+The skill also told the model nothing new. Once the model could see a list
 of the controls on the page, a capable model could read off what to click, and
 a recipe listing the same clicks added nothing. We checked that the skill
 really reached the model: the prompt with the skill is about 2{,}000 characters
-and has all its steps. Third, at L3 the controls the skill needs are also the
+and has all its steps. And at L3 the controls the skill needs are also the
 ones the \emph{task} needs, so hiding them slows down every condition, with or
 without the skill, which is why no skill dropped too. This is why we moved to
 a weaker model: by the same reasoning, the skill should only matter when the
@@ -473,8 +473,8 @@ gets created with the right title, and those are two real checkpoints. At step
 three the skill says \texttt{button[title='Heading 1']}, but the model writes
 \texttt{button:has-text('Heading 1')}, which matches nothing because the label
 is in a \texttt{title} attribute. It repeats that until the budget runs out.
-So the model does not follow the skill as a plan. It uses it as a list of
-selectors that work, and it gets exactly as far as it copies them correctly.
+In other words the model treats the skill more like a list of selectors that
+work than like a plan, and it gets about as far as it copies them correctly.
 
 Shop q1 shows the same thing from the other side. The model copies step~1
 (open the sign-in page), then shortens step~2's selector
@@ -482,8 +482,8 @@ Shop q1 shows the same thing from the other side. The model copies step~1
 half, which matches nothing, and repeats it about eight times. Then it jumps to
 \texttt{input[name='email']}, which happens to appear later in the same skill
 because GPT-4.1-mini's demonstration retried the login. That selector works,
-the model signs in, and the run succeeds. The skill helped here partly by
-accident: it contained a second, working way to do the same step.
+the model signs in, and the run succeeds. So part of the help here was luck, since
+the skill happened to contain a second working way to do this step.
 
 \subsection{Why the drop is a cliff}
 
@@ -521,8 +521,7 @@ the cases: notes q2 keeps its whole gain at $o=0.4$ while shop q1 loses all of
 it at $o=0.33$. Reached overlap does. On the two helped workflows the mean
 audited gain is $+0.64$ when $o_R=0$ (10 points) and $0.00$ when $o_R>0$
 (6 points). This explanation came after looking at the data, and it rests on
-two workflows, so we see it as a hypothesis for the next study and not as a
-result. Still, it fits everything we saw, including why the pooled slope is
+two workflows, so we treat it as a hypothesis for the next study. Still, it fits everything we saw, including why the pooled slope is
 weak: a straight line in $o$ is the wrong model when the gain is really a
 step in $o_R$, and each workflow takes that step at a different $o$.
 
@@ -534,9 +533,9 @@ model ignores the skill from the first step and goes for the same broken
 zero skill steps in every run. On shop q6 and q8 it copies step~1 and then
 shortens the same two-part email selector as in q1, and gets stuck. Unlike
 q1's, these two skills do not contain a second email selector to fall back
-on, so the model never gets past the login form. So whether a skill helped
-had little to do with the task. It depended on whether the skill happened to
-contain selectors that the model copies correctly.
+on, so the model never gets past the login form. Whether a skill helped seems to
+depend less on the task and more on whether the skill happened to contain
+selectors the model copies correctly.
 
 \subsection{Why repair did not help}
 
@@ -548,8 +547,8 @@ unrelated (``gather more information'', ``using visual coordinates
 instead''). The reasoning just restates the action, e.g. ``Clicking the
 `Heading 1' button to add a heading''. And replacing a step means writing a
 new action that works, which this model fails at for 85--91\% of its own
-actions. A prompt cannot give the agent an ability it lacks, so the
-identical scores are what we should expect. In Study~1, where the model could
+actions. So the instruction asks the model for the thing it is worst at, and we
+should not be surprised that the scores came out the same. In Study~1, where the model could
 read the page, repair was the only condition ever ahead of the plain skill
 ($+0.05$, $p=0.44$). That fits the same story, though it is not significant.
 
@@ -568,14 +567,14 @@ instead of a line in $o$.
 
 For a weak agent, our answer to the title question is: a saved skill stops
 helping as soon as the UI change reaches a control that the agent actually
-uses from the skill, and not before. The size of the change does not matter.
-That is partly good news, because it means a cheap check is possible: compare
+uses from the skill. Before that point the skill keeps its full value, however
+big the change is. One useful consequence is that a cheap check is possible: compare
 the skill's controls with the current page before running, without the agent.
 
-The bad news is about repair. Fixing a stale step at run time assumes the agent
+Repair looks harder. Fixing a stale step at run time assumes the agent
 can find a new way, and the agents that need skills most are the ones that
-cannot. We think the fix should happen when the skill is saved or loaded, not
-while the agent is acting. Each step could be stored by what it is for (``make
+cannot. We think the fix should happen when the skill is saved or loaded, before
+the agent starts acting. Each step could be stored by what it is for (``make
 this line a heading'') together with the control that did it, and if the
 control is missing, it could be looked up again on the new page before the
 skill is handed to the agent.
@@ -596,7 +595,8 @@ comparable, but this is the first thing we would change.
 We have five workflows on two sites and one change type, so none of this
 should be read as general. The reached-overlap idea was found after looking at
 the data. The skills come from GPT-4.1-mini, not from the 7B agent, so we test
-whether a good skill transfers, not whether an agent can build its own. Our
+whether a good skill transfers. Whether an agent can build useful skills
+for itself is a separate question. Our
 change generator is ours; real redesigns also rename and restructure controls.
 Control names use the visible label, so two controls with the same label count
 as one. Our audit only finds checkpoints that pass on the start page; it does
