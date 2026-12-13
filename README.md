@@ -10,7 +10,7 @@ measured by its overlap with the skill: the share of the skill's controls it
 moves. Everything is built on top of the StressWeb benchmark (notes and shop
 sites).
 
-Team: Zhongyang Li, Chenshun Ni, Ruilin Yan.
+Team: Zhongyang Li, [Chenshun Ni](https://github.com/nichenshun), Ruilin Yan.
 
 ## What is in here
 
