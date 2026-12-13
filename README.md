@@ -7,10 +7,13 @@ A web agent saves the steps of a task it solved once (a "skill") and follows
 them again later. We change the website by moving chosen buttons into a
 "More" menu, and ask when the saved skill stops helping. Each change is
 measured by its overlap with the skill: the share of the skill's controls it
-moves. Everything is built on top of the StressWeb benchmark (notes and shop
-sites).
+moves. Everything is built on top of the StressWeb benchmark (notes and shopsites).
 
-Team: Zhongyang Li, [Chenshun Ni](https://github.com/nichenshun), Ruilin Yan.
+## Contributors
+
+- Zhongyang Li
+- [Chenshun Ni (@nichenshun)](https://github.com/nichenshun)
+- Ruilin Yan
 
 ## What is in here
 
